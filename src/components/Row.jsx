@@ -5,7 +5,7 @@ import { useState } from 'react'
 import Movie from './Movie'
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
 
-const Row = ({ title, fetchURL, rowID }) => {
+const Row = ({ title, fetchURL, rowID, type = 'movie' }) => {
 
   const [movies, setMovies] = useState([])
 
@@ -41,7 +41,7 @@ const Row = ({ title, fetchURL, rowID }) => {
           className="w-full h-full overflow-x-scroll whitespace-nowrap scroll-smooth scrollbar-hide relative"
         >
           {movies.map((item, id) => (
-            <Movie item={item} key={id} />
+            <Movie item={item} key={id} type={type} />
           ))}
         </div>
         <MdChevronRight

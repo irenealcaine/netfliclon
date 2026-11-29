@@ -43,18 +43,18 @@ const Home = () => {
         </>
       ) : (
         <>
-          <Row rowID='s1' title='Novedades' fetchURL={requests.requestSeriesOnTheAir} />
-          <Row rowID='s2' title='Populares' fetchURL={requests.requestSeriesPopular} />
-          <Row rowID='s3' title='Tendencias' fetchURL={requests.requestSeriesTrending} />
-          <Row rowID='s4' title='Mejor valoradas' fetchURL={requests.requestSeriesTopRated} />
-          <Row rowID='s5' title='Acción' fetchURL={requests.requestSeriesAction} />
-          <Row rowID='s6' title='Comedia' fetchURL={requests.requestSeriesComedy} />
-          <Row rowID='s7' title='Drama' fetchURL={requests.requestSeriesDrama} />
-          <Row rowID='s8' title='Misterio' fetchURL={requests.requestSeriesMystery} />
-          <Row rowID='s9' title='Ciencia ficción' fetchURL={requests.requestSeriesSciFi} />
-          <Row rowID='s10' title='Animación' fetchURL={requests.requestSeriesAnimation} />
-          <Row rowID='s11' title='Crimen' fetchURL={requests.requestSeriesCrime} />
-          <Row rowID='s12' title='Las más votadas' fetchURL={requests.requestSeriesMostVoted} />
+          <Row rowID='s1' title='Novedades' type='tv' fetchURL={requests.requestSeriesOnTheAir} />
+          <Row rowID='s2' title='Populares' type='tv' fetchURL={requests.requestSeriesPopular} />
+          <Row rowID='s3' title='Tendencias' type='tv' fetchURL={requests.requestSeriesTrending} />
+          <Row rowID='s4' title='Mejor valoradas' type='tv' fetchURL={requests.requestSeriesTopRated} />
+          <Row rowID='s5' title='Acción' type='tv' fetchURL={requests.requestSeriesAction} />
+          <Row rowID='s6' title='Comedia' type='tv' fetchURL={requests.requestSeriesComedy} />
+          <Row rowID='s7' title='Drama' type='tv' fetchURL={requests.requestSeriesDrama} />
+          <Row rowID='s8' title='Misterio' type='tv' fetchURL={requests.requestSeriesMystery} />
+          <Row rowID='s9' title='Ciencia ficción' type='tv' fetchURL={requests.requestSeriesSciFi} />
+          <Row rowID='s10' title='Animación' type='tv' fetchURL={requests.requestSeriesAnimation} />
+          <Row rowID='s11' title='Crimen' type='tv' fetchURL={requests.requestSeriesCrime} />
+          <Row rowID='s12' title='Las más votadas' type='tv' fetchURL={requests.requestSeriesMostVoted} />
         </>
       )}
     </div>

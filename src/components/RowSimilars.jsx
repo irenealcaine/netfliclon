@@ -8,7 +8,7 @@ import placeholder from '../images/placeholder2.png'
 
 
 
-const RowSimilars = ({ title, rowID, fetchURL }) => {
+const RowSimilars = ({ title, rowID, fetchURL, type = 'movie' }) => {
 
   const [similars, setSimilars] = useState([])
 
@@ -52,7 +52,7 @@ const RowSimilars = ({ title, rowID, fetchURL }) => {
           className="h-full overflow-x-scroll whitespace-nowrap scroll-smooth scrollbar-hide relative"
         >
           {similars.map((similar) => (
-            <Link to={`/details/${similar?.id}`} id={similar?.id}>
+            <Link to={type === 'tv' ? `/details/tv/${similar?.id}` : `/details/${similar?.id}`} id={similar?.id}>
               <div className='w-[120px] md:w-[180px] h-auto inline-block cursor-pointer relative p-2'>
                 <img
                   src={`https://image.tmdb.org/t/p/original${similar?.poster_path}`}
@@ -60,7 +60,7 @@ const RowSimilars = ({ title, rowID, fetchURL }) => {
                   className='w-full h-auto block rounded-lg'
                   onError={imageOnErrorHandler}
                 />
-                <p className='text-sm text-center font-bold truncate mt-2'>{similar.title}</p>
+                <p className='text-sm text-center font-bold truncate mt-2'>{similar.title || similar.name}</p>
               </div>
             </Link>
           ))}

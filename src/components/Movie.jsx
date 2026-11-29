@@ -8,7 +8,7 @@ import { arrayUnion, doc, updateDoc } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
 
 
-const Movie = ({ item }) => {
+const Movie = ({ item, type = 'movie' }) => {
   const imageOnErrorHandler = (event) => {
     event.currentTarget.src = placeholder;
     event.currentTarget.className = "border border-red-600";
@@ -45,7 +45,7 @@ const Movie = ({ item }) => {
         className='w-full h-auto block'
         onError={imageOnErrorHandler}
       />
-      <Link to={`/details/${item?.id}`} id={item?.id}>
+      <Link to={type === 'tv' ? `/details/tv/${item?.id}` : `/details/${item?.id}`} id={item?.id}>
         <div className="absolute top-0 left-0 w-full h-full hover:bg-black/80 opacity-0 hover:opacity-100 text-white">
           <p className="white-space-normal text-xs md:text-sm font-bold flex justify-center items-center h-full text-center">
             {item?.title || item?.name}
