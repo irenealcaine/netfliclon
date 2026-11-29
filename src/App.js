@@ -9,6 +9,7 @@ import PersonDetails from "./pages/PersonDetails";
 import Home from "./pages/Home";
 import LogIn from "./pages/LogIn";
 import SignUp from "./pages/SignUp";
+import Search from "./pages/Search";
 import Video from "./pages/Video";
 
 
@@ -20,6 +21,7 @@ function App() {
         <Routes>
           <Route exact path='/' element={<Home />} />
           <Route path='/login' element={<LogIn />} />
+          <Route path='/search' element={<Search />} />
           <Route path='/signup' element={<SignUp />} />
           <Route path='/account' element={<ProtectedRoute> <Account /></ProtectedRoute>} />
           <Route path='/details/:id' element={<MovieDetails />} />

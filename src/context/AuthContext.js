@@ -9,9 +9,9 @@ export function AuthContextProvider({ children }) {
 
   const [user, setUser] = useState({})
 
-  function signUp(email, password) {
-    createUserWithEmailAndPassword(auth, email, password)
-    setDoc(doc(db, 'users', email), {
+  async function signUp(email, password) {
+    await createUserWithEmailAndPassword(auth, email, password)
+    await setDoc(doc(db, 'users', email), {
       savedShows: []
     })
   }
