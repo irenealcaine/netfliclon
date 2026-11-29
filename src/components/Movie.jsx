@@ -27,7 +27,7 @@ const Movie = ({ item }) => {
       await updateDoc(movieID, {
         savedShows: arrayUnion({
           id: item.id,
-          title: item.title,
+          title: item.title || item.name,
           img: item.backdrop_path
         })
       })
@@ -41,14 +41,14 @@ const Movie = ({ item }) => {
       <img
         src={`https://image.tmdb.org/t/p/w500${item?.backdrop_path}`}
         placeholder='blur'
-        alt={item?.title}
+        alt={item?.title || item?.name}
         className='w-full h-auto block'
         onError={imageOnErrorHandler}
       />
       <Link to={`/details/${item?.id}`} id={item?.id}>
         <div className="absolute top-0 left-0 w-full h-full hover:bg-black/80 opacity-0 hover:opacity-100 text-white">
           <p className="white-space-normal text-xs md:text-sm font-bold flex justify-center items-center h-full text-center">
-            {item?.title}
+            {item?.title || item?.name}
           </p>
           <p className="" onClick={saveShow}>
             {like
