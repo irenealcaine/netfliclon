@@ -16,6 +16,7 @@ const PersonDetails = () => {
   const requests = {
     requestActor: `https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=en-US`,
     requestCredits: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${key}&language=es-ES`,
+    requestTvCredits: `https://api.themoviedb.org/3/person/${id}/tv_credits?api_key=${key}&language=es-ES`,
     requestImages: `https://api.themoviedb.org/3/person/${id}/images?api_key=${key}`
   }
 
@@ -50,6 +51,7 @@ const PersonDetails = () => {
             <p className='text-sm text-gray-400 font-bold mt-4'>{person?.place_of_birth}</p>
             <p className="w-full lg:max-w-[90%] xl:max-w-[80%] text-gray-200 indent-8 text-justify mt-2">{person?.biography}</p>
             <RowCredits rowID='1' title='Participaciones en películas' fetchURL={requests.requestCredits} />
+            <RowCredits rowID='2' title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
           </div>
         </div>
 
