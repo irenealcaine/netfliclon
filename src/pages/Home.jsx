@@ -9,7 +9,7 @@ const Home = () => {
 
   return (
     <div>
-      <Main type={tab} />
+      <Main type={tab === 'series' ? 'tv' : 'movie'} />
 
       <div className='flex gap-6 px-4 pt-6'>
         <button
