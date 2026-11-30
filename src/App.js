@@ -10,6 +10,7 @@ import LogIn from "./pages/LogIn";
 import SignUp from "./pages/SignUp";
 import Search from "./pages/Search";
 import Browse from "./pages/Browse";
+import Explore from "./pages/Explore";
 import Video from "./pages/Video";
 
 
@@ -23,6 +24,7 @@ function App() {
           <Route path='/login' element={<LogIn />} />
           <Route path='/search' element={<Search />} />
           <Route path='/browse' element={<Browse />} />
+          <Route path='/explore' element={<Explore />} />
           <Route path='/signup' element={<SignUp />} />
           <Route path='/account' element={<ProtectedRoute> <Account /></ProtectedRoute>} />
           <Route path='/details/:id' element={<Details type='movie' />} />

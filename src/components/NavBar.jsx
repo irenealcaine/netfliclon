@@ -62,9 +62,12 @@ const NavBar = () => {
   return (
     <div className='absolute top-0 left-0 w-full z-[100] bg-gradient-to-b from-black/90 via-black/50 to-transparent'>
       <div className='flex items-center justify-between px-4 py-3 md:px-8'>
-        <Link to='/'>
-          <h1 className='text-red-600 text-2xl md:text-3xl font-black uppercase tracking-tight cursor-pointer drop-shadow'>Netfliclon</h1>
-        </Link>
+        <div className='flex items-center gap-6'>
+          <Link to='/'>
+            <h1 className='text-red-600 text-2xl md:text-3xl font-black uppercase tracking-tight cursor-pointer drop-shadow'>Netfliclon</h1>
+          </Link>
+          <Link to='/explore' className='hidden md:block text-white/80 hover:text-white text-sm font-semibold transition'>Explorar</Link>
+        </div>
 
         <div className='hidden md:flex items-center gap-4 flex-1 justify-end'>
           {searchInput}
@@ -81,6 +84,7 @@ const NavBar = () => {
       {open && (
         <div className='md:hidden px-4 pb-4'>
           <div className='flex flex-col gap-4 bg-black/95 rounded-xl p-4 border border-white/10 shadow-xl'>
+            <Link to='/explore' onClick={() => setOpen(false)} className='text-white font-semibold'>Explorar</Link>
             {searchInput}
             <div className='flex flex-col gap-3'>
               {authButtons}
