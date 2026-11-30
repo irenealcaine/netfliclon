@@ -4,7 +4,7 @@ import { UserAuth } from '../context/AuthContext'
 import { db } from '../firebase'
 import { arrayUnion, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 
-const FavoriteButton = ({ item }) => {
+const FavoriteButton = ({ item, type = 'movie' }) => {
   const { user } = UserAuth()
   const [saved, setSaved] = useState([])
 
@@ -19,7 +19,7 @@ const FavoriteButton = ({ item }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.email])
 
-  const isFavorite = saved.some((show) => show.id === item?.id)
+  const isFavorite = saved.some((show) => show.id === item?.id && show.type === type)
 
   const toggleFavorite = async () => {
     if (!user?.email) {
@@ -28,14 +28,15 @@ const FavoriteButton = ({ item }) => {
     }
     try {
       if (isFavorite) {
-        const result = saved.filter((show) => show.id !== item?.id)
+        const result = saved.filter((show) => !(show.id === item?.id && show.type === type))
         await updateDoc(movieRef, { savedShows: result })
       } else {
         await updateDoc(movieRef, {
           savedShows: arrayUnion({
             id: item?.id,
             title: item?.title || item?.name,
-            img: item?.backdrop_path
+            img: item?.backdrop_path || item?.profile_path,
+            type
           })
         })
       }

@@ -27,7 +27,7 @@ const Movie = ({ item, type = 'movie' }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.email])
 
-  const isFavorite = saved.some((show) => show.id === item?.id)
+  const isFavorite = saved.some((show) => show.id === item?.id && show.type === type)
 
   const saveShow = async (e) => {
     e.preventDefault()
@@ -38,14 +38,15 @@ const Movie = ({ item, type = 'movie' }) => {
     }
     try {
       if (isFavorite) {
-        const result = saved.filter((show) => show.id !== item?.id)
+        const result = saved.filter((show) => !(show.id === item?.id && show.type === type))
         await updateDoc(movieRef, { savedShows: result })
       } else {
         await updateDoc(movieRef, {
           savedShows: arrayUnion({
             id: item.id,
             title: item.title || item.name,
-            img: item.backdrop_path
+            img: item.backdrop_path,
+            type
           })
         })
       }

@@ -51,7 +51,7 @@ const MovieDetails = () => {
                 <button className='border bg-gray-300 text-black border-gray-300 py-2 px-5 rounded mr-4'>Reproducir</button>
               </Link>
               <button className='border text-white border-gray-300 py-2 px-5 rounded mr-4'>Ver mas tarde</button>
-              <FavoriteButton item={movie} />
+              <FavoriteButton item={movie} type='movie' />
             </div>
             <p className="w-full md:max-w-[80%] lg:max-w-[70%] xl:max-w-[55%] text-gray-200 indent-8 text-justify">{movie?.overview}</p>
             <p className='text-sm text-gray-400 font-bold mt-4'>{movie?.release_date}</p>
