@@ -21,6 +21,7 @@ const PersonDetails = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [showFullBio, setShowFullBio] = useState(false)
+  const [knownFor, setKnownFor] = useState([])
 
   const key = process.env.REACT_APP_API_KEY
 
@@ -30,6 +31,7 @@ const PersonDetails = () => {
     setError(false)
     setPerson(null)
     setImages([])
+    setKnownFor([])
     setShowFullBio(false)
     axios.get(`https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=es-ES`)
       .then((res) => {
@@ -48,6 +50,16 @@ const PersonDetails = () => {
         if (active) setImages(res.data.profiles || [])
       })
       .catch(() => {})
+    axios.get(`https://api.themoviedb.org/3/person/${id}/combined_credits?api_key=${key}&language=es-ES`)
+      .then((res) => {
+        if (!active) return
+        const cast = (res.data.cast || []).filter((item) => item.poster_path || item.backdrop_path)
+        const sorted = [...cast].sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+        setKnownFor(sorted.slice(0, 4))
+      })
+      .catch(() => {
+        if (active) setKnownFor([])
+      })
     return () => { active = false }
   }, [id, key])
 
@@ -143,6 +155,29 @@ const PersonDetails = () => {
             )}
           </div>
         </div>
+
+        {knownFor.length > 0 && (
+          <div className='mt-8'>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-3'>Conocido por</h2>
+            <div className='flex flex-wrap gap-3'>
+              {knownFor.map((item) => (
+                <Link key={`${item.media_type}-${item.id}`} to={item.media_type === 'tv' ? `/details/tv/${item.id}` : `/details/${item.id}`} className='group'>
+                  <div className='w-[100px] md:w-[140px] cursor-pointer'>
+                    <img
+                      src={`https://image.tmdb.org/t/p/w500${item.poster_path || item.backdrop_path}`}
+                      alt={item.title || item.name}
+                      loading='lazy'
+                      decoding='async'
+                      className='w-full h-auto rounded-lg block group-hover:opacity-80 transition'
+                      onError={imageOnErrorHandler}
+                    />
+                    <p className='text-xs md:text-sm text-gray-300 mt-1 truncate'>{item.title || item.name}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className='mt-8'>
