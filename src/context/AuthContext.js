@@ -12,7 +12,8 @@ export function AuthContextProvider({ children }) {
   async function signUp(email, password) {
     await createUserWithEmailAndPassword(auth, email, password)
     await setDoc(doc(db, 'users', email), {
-      savedShows: []
+      savedShows: [],
+      watchLater: []
     })
   }
 

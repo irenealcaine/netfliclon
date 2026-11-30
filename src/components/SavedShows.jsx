@@ -16,7 +16,7 @@ const SavedShows = () => {
   useEffect(() => {
     if (!user?.email) return
     const unsubscribe = onSnapshot(movieRef, (docSnap) => {
-      setShows(docSnap.data()?.savedShows || [])
+      setShows((docSnap.data()?.savedShows || []).slice().reverse())
     })
     return () => unsubscribe()
     // eslint-disable-next-line react-hooks/exhaustive-deps

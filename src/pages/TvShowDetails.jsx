@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import RowActors from '../components/RowActors'
 import RowSimilars from '../components/RowSimilars'
 import FavoriteButton from '../components/FavoriteButton'
+import WatchLaterButton from '../components/WatchLaterButton'
 import placeholder from '../images/placeholder.jpg'
 
 const TvShowDetails = () => {
@@ -47,7 +48,7 @@ const TvShowDetails = () => {
               <Link to={`/details/video`}>
                 <button className='border bg-gray-300 text-black border-gray-300 py-2 px-5 rounded mr-4'>Reproducir</button>
               </Link>
-              <button className='border text-white border-gray-300 py-2 px-5 rounded mr-4'>Ver mas tarde</button>
+              <WatchLaterButton item={show} type='tv' />
               <FavoriteButton item={show} type='tv' />
             </div>
             <p className="w-full md:max-w-[80%] lg:max-w-[70%] xl:max-w-[55%] text-gray-200 indent-8 text-justify">{show?.overview}</p>

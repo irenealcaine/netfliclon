@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import requests from '../Requests'
+import WatchLaterButton from './WatchLaterButton'
 
 const Main = ({ type = 'movie' }) => {
 
@@ -35,9 +36,9 @@ const Main = ({ type = 'movie' }) => {
           <h1 className="text-3xl md:text-5xl font-bold">{movie?.title || movie?.name}</h1>
           <div className="my-4">
             <Link to={`/details/video`}>
-              <button className='border bg-gray-300 text-black border-gray-300 py-2 px-5 rounded'>Reproducir</button>
+              <button className='border bg-gray-300 text-black border-gray-300 py-2 px-5 rounded mr-4'>Reproducir</button>
             </Link>
-            <button className='border text-white border-gray-300 py-2 px-5 rounded ml-4'>Ver mas tarde</button>
+            <WatchLaterButton item={movie} type={type} />
           </div>
           <p className="text-gray-400 text-sm">Estreno: {type === 'movie' ? movie?.release_date : movie?.first_air_date}</p>
           <p className="w-full md:max-w-[70%] lg:max-w-[50%] xl:max-w-[35%] text-gray-200">{truncateString(movie?.overview, 150)} <Link to={type === 'movie' ? `/details/${movie?.id}` : `/details/tv/${movie?.id}`} id={movie?.id} className='text-xs text-gray-400 border border-gray-400 p-[3px] rounded'>Leer mas</Link></p>

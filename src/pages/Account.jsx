@@ -1,5 +1,6 @@
 import React from 'react'
 import SavedShows from '../components/SavedShows'
+import WatchLater from '../components/WatchLater'
 
 const Account = () => {
   return (
@@ -11,6 +12,7 @@ const Account = () => {
           <h1 className="text-3xl md:text-5xl font-bold">Mi cuenta</h1>
         </div>
       </div>
+      <WatchLater />
       <SavedShows />
     </>
   )
