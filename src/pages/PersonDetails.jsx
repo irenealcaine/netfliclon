@@ -54,8 +54,8 @@ const PersonDetails = () => {
             <p className='text-sm text-gray-400 font-bold mt-4'>{person?.birthday} &nbsp; - &nbsp; {person.deathday ? `${person?.deathday}` : 'Presente'}</p>
             <p className='text-sm text-gray-400 font-bold mt-4'>{person?.place_of_birth}</p>
             <p className="w-full lg:max-w-[90%] xl:max-w-[80%] text-gray-200 indent-8 text-justify mt-2">{person?.biography}</p>
-            <RowCredits rowID='1' title='Participaciones en películas' fetchURL={requests.requestCredits} />
-            <RowCredits rowID='2' title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
+            <RowCredits title='Participaciones en películas' fetchURL={requests.requestCredits} />
+            <RowCredits title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
           </div>
         </div>
 

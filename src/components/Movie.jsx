@@ -61,6 +61,8 @@ const Movie = ({ item, type = 'movie' }) => {
         src={`https://image.tmdb.org/t/p/w500${item?.backdrop_path}`}
         placeholder='blur'
         alt={item?.title || item?.name}
+        loading='lazy'
+        decoding='async'
         className='w-full h-auto block'
         onError={imageOnErrorHandler}
       />

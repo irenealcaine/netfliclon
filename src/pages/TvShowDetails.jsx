@@ -55,8 +55,8 @@ const TvShowDetails = () => {
             <p className='text-sm text-gray-400 font-bold mt-4'>{show?.first_air_date}</p>
             <p className='text-sm text-gray-400 font-bold'>{show?.number_of_seasons} temporadas · {show?.number_of_episodes} episodios</p>
             <p className="mt-2">{show?.vote_average}/10 ({show?.vote_count} votos)</p>
-            <RowActors rowID='1' title='Actores' fetchURL={requests.requestActors} />
-            <RowSimilars rowID='2' title='Series similares' type='tv' fetchURL={requests.requestSimilars} />
+            <RowActors title='Actores' fetchURL={requests.requestActors} />
+            <RowSimilars title='Series similares' type='tv' fetchURL={requests.requestSimilars} />
           </div>
         </div>
       </div>

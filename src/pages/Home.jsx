@@ -4,14 +4,47 @@ import Main from '../components/Main'
 import Row from '../components/Row'
 import requests from '../Requests'
 
+const movieRows = [
+  { id: 'upcoming', title: 'Novedades', url: requests.requestUpcoming },
+  { id: 'popular', title: 'Populares', url: requests.requestPopular },
+  { id: 'trending', title: 'Tendencias', url: requests.requestTrending },
+  { id: 'top', title: 'Mejor valoradas', url: requests.requestTopRated },
+  { id: 'action', title: 'Acción', url: requests.requestAction },
+  { id: 'comedy', title: 'Comedia', url: requests.requestComedy },
+  { id: 'horror', title: 'Terror', url: requests.requestHorror },
+  { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSciFi },
+  { id: 'animation', title: 'Animación', url: requests.requestAnimation },
+  { id: 'romance', title: 'Romance', url: requests.requestRomance },
+  { id: 'crime', title: 'Crimen y suspenso', url: requests.requestCrime },
+  { id: 'voted', title: 'Las más votadas', url: requests.requestMostVoted },
+]
+
+const seriesRows = [
+  { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
+  { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
+  { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
+  { id: 'top', title: 'Mejor valoradas', url: requests.requestSeriesTopRated },
+  { id: 'action', title: 'Acción', url: requests.requestSeriesAction },
+  { id: 'comedy', title: 'Comedia', url: requests.requestSeriesComedy },
+  { id: 'drama', title: 'Drama', url: requests.requestSeriesDrama },
+  { id: 'mystery', title: 'Misterio', url: requests.requestSeriesMystery },
+  { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSeriesSciFi },
+  { id: 'animation', title: 'Animación', url: requests.requestSeriesAnimation },
+  { id: 'crime', title: 'Crimen', url: requests.requestSeriesCrime },
+  { id: 'voted', title: 'Las más votadas', url: requests.requestSeriesMostVoted },
+]
+
 const Home = () => {
   const [tab, setTab] = useState('movies')
 
+  const rows = tab === 'series' ? seriesRows : movieRows
+  const type = tab === 'series' ? 'tv' : 'movie'
+
   return (
     <div>
-      <Main type={tab === 'series' ? 'tv' : 'movie'} />
+      <Main type={type} />
 
-      <div className='flex gap-6 px-4 pt-6'>
+      <div className='flex gap-6 px-4 md:px-12 pt-6'>
         <button
           onClick={() => setTab('movies')}
           className={`text-lg font-bold cursor-pointer ${tab === 'movies' ? 'text-white border-b-2 border-red-600' : 'text-gray-400 hover:text-white'}`}
@@ -26,37 +59,9 @@ const Home = () => {
         </button>
       </div>
 
-      {tab === 'movies' ? (
-        <>
-          <Row rowID='1' title='Novedades' fetchURL={requests.requestUpcoming} />
-          <Row rowID='2' title='Populares' fetchURL={requests.requestPopular} />
-          <Row rowID='3' title='Tendencias' fetchURL={requests.requestTrending} />
-          <Row rowID='4' title='Mejor valoradas' fetchURL={requests.requestTopRated} />
-          <Row rowID='6' title='Acción' fetchURL={requests.requestAction} />
-          <Row rowID='7' title='Comedia' fetchURL={requests.requestComedy} />
-          <Row rowID='8' title='Terror' fetchURL={requests.requestHorror} />
-          <Row rowID='9' title='Ciencia ficción' fetchURL={requests.requestSciFi} />
-          <Row rowID='10' title='Animación' fetchURL={requests.requestAnimation} />
-          <Row rowID='11' title='Romance' fetchURL={requests.requestRomance} />
-          <Row rowID='12' title='Crimen y suspenso' fetchURL={requests.requestCrime} />
-          <Row rowID='13' title='Las más votadas' fetchURL={requests.requestMostVoted} />
-        </>
-      ) : (
-        <>
-          <Row rowID='s1' title='Novedades' type='tv' fetchURL={requests.requestSeriesOnTheAir} />
-          <Row rowID='s2' title='Populares' type='tv' fetchURL={requests.requestSeriesPopular} />
-          <Row rowID='s3' title='Tendencias' type='tv' fetchURL={requests.requestSeriesTrending} />
-          <Row rowID='s4' title='Mejor valoradas' type='tv' fetchURL={requests.requestSeriesTopRated} />
-          <Row rowID='s5' title='Acción' type='tv' fetchURL={requests.requestSeriesAction} />
-          <Row rowID='s6' title='Comedia' type='tv' fetchURL={requests.requestSeriesComedy} />
-          <Row rowID='s7' title='Drama' type='tv' fetchURL={requests.requestSeriesDrama} />
-          <Row rowID='s8' title='Misterio' type='tv' fetchURL={requests.requestSeriesMystery} />
-          <Row rowID='s9' title='Ciencia ficción' type='tv' fetchURL={requests.requestSeriesSciFi} />
-          <Row rowID='s10' title='Animación' type='tv' fetchURL={requests.requestSeriesAnimation} />
-          <Row rowID='s11' title='Crimen' type='tv' fetchURL={requests.requestSeriesCrime} />
-          <Row rowID='s12' title='Las más votadas' type='tv' fetchURL={requests.requestSeriesMostVoted} />
-        </>
-      )}
+      {rows.map((row) => (
+        <Row key={row.id} title={row.title} fetchURL={row.url} type={type} />
+      ))}
     </div>
   )
 }
