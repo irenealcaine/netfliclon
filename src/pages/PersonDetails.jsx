@@ -1,65 +1,145 @@
-/* eslint-disable no-unused-vars */
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { MdArrowBack, MdCalendarToday, MdLocationOn } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import RowCredits from '../components/RowCredits'
 import FavoriteButton from '../components/FavoriteButton'
 
+const formatDate = (dateStr) => {
+  if (!dateStr) return null
+  return new Date(dateStr + 'T00:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const BIO_LIMIT = 400
 
 const PersonDetails = () => {
   const { id } = useParams()
-  const [person, setPerson] = useState([])
-  const [images, setImages] = useState([])
+  const [person, setPerson] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [showFullBio, setShowFullBio] = useState(false)
 
   const key = process.env.REACT_APP_API_KEY
 
-  const requests = {
-    requestActor: `https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=en-US`,
-    requestCredits: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${key}&language=es-ES`,
-    requestTvCredits: `https://api.themoviedb.org/3/person/${id}/tv_credits?api_key=${key}&language=es-ES`,
-    requestImages: `https://api.themoviedb.org/3/person/${id}/images?api_key=${key}`
-  }
-
   useEffect(() => {
-    axios.get(requests.requestActor).then((res) => {
-      setPerson(res.data)
-      window.scroll({
-        top: 0,
-        behavior: 'smooth'
-      });
-    })
-    axios.get(requests.requestImages).then((response) => {
-      setImages(response.data.profiles)
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id])
+    let active = true
+    setLoading(true)
+    setError(false)
+    setPerson(null)
+    setShowFullBio(false)
+    axios.get(`https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=es-ES`)
+      .then((res) => {
+        if (!active) return
+        setPerson(res.data)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+      .catch(() => {
+        if (active) setError(true)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [id, key])
 
   const imageOnErrorHandler = (event) => {
-    event.currentTarget.src = placeholder;
-  };
+    event.currentTarget.src = placeholder
+  }
 
-  return (
-    <div className='w-full h-screen text-white'>
-      <div className="w-full h-full">
-        <div className="absolute w-full h-[550px] bg-gradient-to-t from-black to-black/30" />
-        <img className='h-[550px] w-full object-cover' src={images[1] ? `https://image.tmdb.org/t/p/original${images[1]?.file_path}` : `https://image.tmdb.org/t/p/original${person?.profile_path}`} alt='título' onError={imageOnErrorHandler} />
-        <div className="absolute w-full top-[20%] p-4 md:p-8 flex flex-col gap-4 md:flex-row items-start">
-          <img src={`https://image.tmdb.org/t/p/original${person?.profile_path}`} alt="7" className='md:w-1/4 w-0 rounded-xl shadow-2xl top-4' onError={imageOnErrorHandler} />
-          <div className='md:w-3/4 w-full'>
-            <div className='flex items-center gap-3'>
-              <h1 className="text-3xl md:text-5xl font-bold">{person?.name}</h1>
-              <FavoriteButton item={person} type='person' />
+  if (loading) {
+    return (
+      <div className='min-h-screen text-white pt-24'>
+        <div className='px-4 md:px-12'>
+          <div className='flex flex-col md:flex-row gap-6'>
+            <div className='w-40 md:w-64 h-60 md:h-96 bg-gray-800 animate-pulse rounded-lg' />
+            <div className='flex-1 space-y-4'>
+              <div className='h-8 w-1/2 bg-gray-800 animate-pulse rounded' />
+              <div className='h-4 w-1/4 bg-gray-800 animate-pulse rounded' />
+              <div className='h-4 w-full bg-gray-800 animate-pulse rounded' />
+              <div className='h-4 w-5/6 bg-gray-800 animate-pulse rounded' />
             </div>
-            <p className='text-sm text-gray-400 font-bold mt-4'>{person?.birthday} &nbsp; - &nbsp; {person.deathday ? `${person?.deathday}` : 'Presente'}</p>
-            <p className='text-sm text-gray-400 font-bold mt-4'>{person?.place_of_birth}</p>
-            <p className="w-full lg:max-w-[90%] xl:max-w-[80%] text-gray-200 indent-8 text-justify mt-2">{person?.biography}</p>
-            <RowCredits title='Participaciones en películas' fetchURL={requests.requestCredits} />
-            <RowCredits title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
           </div>
         </div>
+      </div>
+    )
+  }
 
+  if (error || !person) {
+    return (
+      <div className='min-h-screen text-white flex flex-col items-center justify-center gap-4'>
+        <h1 className='text-2xl font-bold'>No se pudo cargar esta persona</h1>
+        <Link to='/' className='text-red-600 hover:underline'>Volver al inicio</Link>
+      </div>
+    )
+  }
 
+  const isLongBio = person.biography?.length > BIO_LIMIT
+  const bioText = isLongBio && !showFullBio ? person.biography.slice(0, BIO_LIMIT) + '...' : person.biography
+
+  const requests = {
+    requestCredits: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${key}&language=es-ES`,
+    requestTvCredits: `https://api.themoviedb.org/3/person/${id}/tv_credits?api_key=${key}&language=es-ES`,
+  }
+
+  return (
+    <div className='min-h-screen text-white pt-24'>
+      <div className='px-4 md:px-12'>
+        <Link to='/' className='inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition'>
+          <MdArrowBack /> Volver
+        </Link>
+
+        <div className='flex flex-col md:flex-row gap-6'>
+          <img
+            src={person.profile_path ? `https://image.tmdb.org/t/p/original${person.profile_path}` : placeholder}
+            alt={person.name}
+            className='w-40 md:w-64 rounded-lg shadow-2xl self-start'
+            onError={imageOnErrorHandler}
+          />
+
+          <div className='flex-1'>
+            <div className='flex items-center gap-3'>
+              <h1 className='text-3xl md:text-5xl font-bold'>{person.name}</h1>
+              <FavoriteButton item={person} type='person' />
+            </div>
+
+            {person.known_for_department && (
+              <span className='inline-block bg-white/10 rounded-full px-3 py-1 text-xs md:text-sm text-gray-200 mt-3'>
+                {person.known_for_department}
+              </span>
+            )}
+
+            <div className='flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 text-sm text-gray-300'>
+              {person.birthday && (
+                <span className='flex items-center gap-1'>
+                  <MdCalendarToday className='text-red-600' />
+                  {formatDate(person.birthday)} - {person.deathday ? formatDate(person.deathday) : 'Presente'}
+                </span>
+              )}
+              {person.place_of_birth && (
+                <span className='flex items-center gap-1'>
+                  <MdLocationOn className='text-red-600' /> {person.place_of_birth}
+                </span>
+              )}
+            </div>
+
+            {person.biography && (
+              <div className='mt-4'>
+                <p className='text-gray-200 text-justify leading-relaxed max-w-3xl'>{bioText}</p>
+                {isLongBio && (
+                  <button onClick={() => setShowFullBio(!showFullBio)} className='text-red-500 hover:underline text-sm mt-2 cursor-pointer'>
+                    {showFullBio ? 'Leer menos' : 'Leer más'}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className='mt-8'>
+        <RowCredits title='Participaciones en películas' fetchURL={requests.requestCredits} />
+        <RowCredits title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
       </div>
     </div>
   )
