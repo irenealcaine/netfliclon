@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserAuth } from '../context/AuthContext'
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai'
+import { MdSearch } from 'react-icons/md'
 
 
 const NavBar = () => {
@@ -28,57 +29,62 @@ const NavBar = () => {
   }
 
   const searchInput = (
-    <input
-      className='bg-transparent border-2 border-red-600/30 focus:border-red-600 rounded text-white px-2 py-1 focus:outline-none focus:bg-red-600/10 w-full md:w-auto'
-      placeholder='Buscar'
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      onKeyDown={handleSearch}
-    />
+    <div className='relative w-full md:w-64'>
+      <MdSearch className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+      <input
+        className='w-full bg-black/40 border border-white/20 focus:border-red-600 rounded-full text-white pl-9 pr-3 py-1.5 focus:outline-none focus:bg-black/60 placeholder-gray-400 transition'
+        placeholder='Buscar'
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        onKeyDown={handleSearch}
+      />
+    </div>
   )
 
   const authButtons = user?.email ? (
     <>
       <Link to='/account' onClick={() => setOpen(false)}>
-        <button className='bg-red-600 px-6 py-2 rounded cursor-pointer text-white w-full md:w-auto'>Cuenta</button>
+        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>Cuenta</button>
       </Link>
-      <button onClick={handleLogout} className='cursor-pointer text-white text-left w-full md:w-auto md:pr-4'>Cerrar sesión</button>
+      <button onClick={handleLogout} className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>Cerrar sesión</button>
     </>
   ) : (
     <>
       <Link to='/login' onClick={() => setOpen(false)}>
-        <button className='cursor-pointer text-white text-left w-full md:w-auto md:pr-4'>Iniciar sesión</button>
+        <button className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>Iniciar sesión</button>
       </Link>
       <Link to='/signup' onClick={() => setOpen(false)}>
-        <button className='bg-red-600 px-6 py-2 rounded cursor-pointer text-white w-full md:w-auto'>Registrarse</button>
+        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>Registrarse</button>
       </Link>
     </>
   )
 
   return (
-    <div className='p-4 z-[100] w-full absolute'>
-      <div className='flex items-center justify-between'>
+    <div className='absolute top-0 left-0 w-full z-[100] bg-gradient-to-b from-black/90 via-black/50 to-transparent'>
+      <div className='flex items-center justify-between px-4 py-3 md:px-8'>
         <Link to='/'>
-          <h1 className='text-red-600 text-4xl font-black uppercase cursor-pointer'>Netfliclon</h1>
+          <h1 className='text-red-600 text-2xl md:text-3xl font-black uppercase tracking-tight cursor-pointer drop-shadow'>Netfliclon</h1>
         </Link>
 
         <div className='hidden md:flex items-center gap-4 flex-1 justify-end'>
           {searchInput}
-          <div className='flex items-center gap-4'>
+          <div className='flex items-center gap-3'>
             {authButtons}
           </div>
         </div>
 
-        <div className='md:hidden text-white text-3xl cursor-pointer' onClick={() => setOpen(!open)}>
+        <button className='md:hidden text-white text-2xl cursor-pointer' onClick={() => setOpen(!open)} aria-label='Menú'>
           {open ? <AiOutlineClose /> : <AiOutlineMenu />}
-        </div>
+        </button>
       </div>
 
       {open && (
-        <div className='md:hidden flex flex-col gap-4 mt-4 bg-black/90 rounded p-4'>
-          {searchInput}
-          <div className='flex flex-col gap-2'>
-            {authButtons}
+        <div className='md:hidden px-4 pb-4'>
+          <div className='flex flex-col gap-4 bg-black/95 rounded-xl p-4 border border-white/10 shadow-xl'>
+            {searchInput}
+            <div className='flex flex-col gap-3'>
+              {authButtons}
+            </div>
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
+import { MdChevronLeft, MdChevronRight, MdMovie, MdTv, MdPeople } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
 import { db } from '../firebase'
@@ -42,7 +42,7 @@ const SavedShows = () => {
     return `/details/${item.id}`
   }
 
-  const renderRow = (title, items, rowID) => {
+  const renderRow = (title, items, rowID, icon) => {
     if (!items.length) return null
 
     const slideLeft = () => {
@@ -57,7 +57,8 @@ const SavedShows = () => {
 
     return (
       <>
-        <h2 className="text-white font-bold md:text-xl p-4">
+        <h2 className="text-white font-bold text-xl md:text-2xl px-4 md:px-12 flex items-center gap-2">
+          {icon}
           {title}
         </h2>
         <div className="relative flex items-center group">
@@ -107,11 +108,11 @@ const SavedShows = () => {
   return (
     <>
       {shows.length === 0 && (
-        <p className="text-white p-4">Todavía no tienes favoritos</p>
+        <p className="text-gray-400 px-4 md:px-12">Todavía no tienes favoritos</p>
       )}
-      {renderRow('Películas favoritas', movies, 'movies')}
-      {renderRow('Series favoritas', series, 'series')}
-      {renderRow('Actores favoritos', actors, 'actors')}
+      {renderRow('Películas favoritas', movies, 'movies', <MdMovie className='text-red-600' />)}
+      {renderRow('Series favoritas', series, 'series', <MdTv className='text-red-600' />)}
+      {renderRow('Actores favoritos', actors, 'actors', <MdPeople className='text-red-600' />)}
     </>
   )
 }

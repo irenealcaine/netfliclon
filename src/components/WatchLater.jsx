@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
+import { MdChevronLeft, MdChevronRight, MdWatchLater } from 'react-icons/md'
 import { AiOutlineClose } from 'react-icons/ai'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
@@ -50,11 +50,11 @@ const WatchLater = () => {
 
   return (
     <>
-      <h2 className="text-white font-bold md:text-xl p-4">
-        Ver más tarde
+      <h2 className="text-white font-bold text-xl md:text-2xl px-4 md:px-12 flex items-center gap-2">
+        <MdWatchLater className='text-red-600' /> Ver más tarde
       </h2>
       {items.length === 0 ? (
-        <p className="text-white p-4">Todavía no has añadido nada a ver más tarde</p>
+        <p className="text-gray-400 px-4 md:px-12">Todavía no has añadido nada a ver más tarde</p>
       ) : (
         <div className="relative flex items-center group">
           <MdChevronLeft
