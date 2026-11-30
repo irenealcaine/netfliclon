@@ -7,6 +7,7 @@ import requests from '../Requests'
 
 const movieRows = [
   { id: 'upcoming', title: 'Novedades', url: requests.requestUpcoming },
+  { id: 'nowplaying', title: 'En cartelera', url: requests.requestNowPlaying },
   { id: 'popular', title: 'Populares', url: requests.requestPopular },
   { id: 'trending', title: 'Tendencias', url: requests.requestTrending },
   { id: 'top', title: 'Mejor valoradas', url: requests.requestTopRated },
@@ -22,6 +23,7 @@ const movieRows = [
 
 const seriesRows = [
   { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
+  { id: 'airingtoday', title: 'En emisión hoy', url: requests.requestSeriesAiringToday },
   { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
   { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
   { id: 'trendingday', title: 'Tendencias del día', url: requests.requestSeriesTrendingDay },
