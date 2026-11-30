@@ -15,6 +15,7 @@ const Movie = ({ item, type = 'movie' }) => {
 
   const [saved, setSaved] = useState([])
   const { user } = UserAuth()
+  const itemType = item?.media_type || type
 
   const movieRef = doc(db, 'users', `${user?.email}`)
 
@@ -27,7 +28,7 @@ const Movie = ({ item, type = 'movie' }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.email])
 
-  const isFavorite = saved.some((show) => show.id === item?.id && show.type === type)
+  const isFavorite = saved.some((show) => show.id === item?.id && show.type === itemType)
 
   const saveShow = async (e) => {
     e.preventDefault()
@@ -38,7 +39,7 @@ const Movie = ({ item, type = 'movie' }) => {
     }
     try {
       if (isFavorite) {
-        const result = saved.filter((show) => !(show.id === item?.id && show.type === type))
+        const result = saved.filter((show) => !(show.id === item?.id && show.type === itemType))
         await updateDoc(movieRef, { savedShows: result })
       } else {
         await updateDoc(movieRef, {
@@ -46,7 +47,7 @@ const Movie = ({ item, type = 'movie' }) => {
             id: item.id,
             title: item.title || item.name,
             img: item.backdrop_path,
-            type
+            type: itemType
           })
         })
       }
@@ -66,7 +67,7 @@ const Movie = ({ item, type = 'movie' }) => {
         className='w-full h-auto block'
         onError={imageOnErrorHandler}
       />
-      <Link to={type === 'tv' ? `/details/tv/${item?.id}` : `/details/${item?.id}`} id={item?.id}>
+      <Link to={itemType === 'tv' ? `/details/tv/${item?.id}` : `/details/${item?.id}`} id={item?.id}>
         <div className="absolute top-0 left-0 w-full h-full hover:bg-black/80 opacity-0 hover:opacity-100 text-white">
           <p className="white-space-normal text-xs md:text-sm font-bold flex justify-center items-center h-full text-center">
             {item?.title || item?.name}

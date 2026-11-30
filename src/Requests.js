@@ -3,7 +3,8 @@ const key = process.env.REACT_APP_API_KEY
 const requests = {
   requestPopular: `https://api.themoviedb.org/3/movie/popular?api_key=${key}&language=es-ES&page=1`,
   requestTopRated: `https://api.themoviedb.org/3/movie/top_rated?api_key=${key}&language=es-ES&page=1`,
-  requestTrending: `https://api.themoviedb.org/3/movie/popular?api_key=${key}&language=es-ES&page=2`,
+  requestTrending: `https://api.themoviedb.org/3/trending/movie/week?api_key=${key}&language=es-ES`,
+  requestTrendingAll: `https://api.themoviedb.org/3/trending/all/week?api_key=${key}&language=es-ES`,
   requestDocumentary: `https://api.themoviedb.org/3/search/movie?api_key=${key}&language=es-ES&query=documental&page=1`,
   requestUpcoming: `https://api.themoviedb.org/3/movie/upcoming?api_key=${key}&language=es-ES&page=1`,
 
@@ -21,6 +22,7 @@ const requests = {
   requestSeriesOnTheAir: `https://api.themoviedb.org/3/tv/on_the_air?api_key=${key}&language=es-ES&page=1`,
   requestSeriesPopular: `https://api.themoviedb.org/3/tv/popular?api_key=${key}&language=es-ES&page=1`,
   requestSeriesTrending: `https://api.themoviedb.org/3/trending/tv/week?api_key=${key}&language=es-ES`,
+  requestSeriesTrendingDay: `https://api.themoviedb.org/3/trending/tv/day?api_key=${key}&language=es-ES`,
   requestSeriesTopRated: `https://api.themoviedb.org/3/tv/top_rated?api_key=${key}&language=es-ES&page=1`,
 
   requestSeriesAction: `https://api.themoviedb.org/3/discover/tv?api_key=${key}&language=es-ES&with_genres=10759&sort_by=popularity.desc`,

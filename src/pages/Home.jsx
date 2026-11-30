@@ -24,6 +24,7 @@ const seriesRows = [
   { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
   { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
   { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
+  { id: 'trendingday', title: 'Tendencias del día', url: requests.requestSeriesTrendingDay },
   { id: 'top', title: 'Mejor valoradas', url: requests.requestSeriesTopRated },
   { id: 'action', title: 'Acción', url: requests.requestSeriesAction, genre: true },
   { id: 'comedy', title: 'Comedia', url: requests.requestSeriesComedy, genre: true },
@@ -86,6 +87,10 @@ const Home = () => {
             {chip.title}
           </button>
         ))}
+      </div>
+
+      <div className='mt-4'>
+        <Row id='trending-all' title='Tendencias generales' fetchURL={requests.requestTrendingAll} />
       </div>
 
       <div className='mt-4'>
