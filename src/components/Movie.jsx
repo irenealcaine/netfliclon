@@ -1,10 +1,9 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { FaHeart, FaRegHeart } from 'react-icons/fa'
-import { useState } from 'react'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
 import { db } from '../firebase'
-import { arrayUnion, doc, updateDoc } from 'firebase/firestore'
+import { arrayUnion, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
 
 
@@ -14,25 +13,44 @@ const Movie = ({ item, type = 'movie' }) => {
     event.currentTarget.className = "border border-red-600";
   };
 
-  const [like, setLike] = useState(false)
-  // eslint-disable-next-line no-unused-vars
-  const [saved, setSaved] = useState(false)
+  const [saved, setSaved] = useState([])
   const { user } = UserAuth()
 
-  const movieID = doc(db, 'users', `${user?.email}`)
-  const saveShow = async () => {
-    if (user?.email) {
-      setLike(!like)
-      setSaved(true)
-      await updateDoc(movieID, {
-        savedShows: arrayUnion({
-          id: item.id,
-          title: item.title || item.name,
-          img: item.backdrop_path
-        })
-      })
-    } else {
+  const movieRef = doc(db, 'users', `${user?.email}`)
+
+  useEffect(() => {
+    if (!user?.email) return
+    const unsubscribe = onSnapshot(movieRef, (docSnap) => {
+      setSaved(docSnap.data()?.savedShows || [])
+    })
+    return () => unsubscribe()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.email])
+
+  const isFavorite = saved.some((show) => show.id === item?.id)
+
+  const saveShow = async (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!user?.email) {
       alert('Inicia sesión para marcar una película como favorita')
+      return
+    }
+    try {
+      if (isFavorite) {
+        const result = saved.filter((show) => show.id !== item?.id)
+        await updateDoc(movieRef, { savedShows: result })
+      } else {
+        await updateDoc(movieRef, {
+          savedShows: arrayUnion({
+            id: item.id,
+            title: item.title || item.name,
+            img: item.backdrop_path
+          })
+        })
+      }
+    } catch (error) {
+      console.log(error)
     }
   }
 
@@ -50,8 +68,8 @@ const Movie = ({ item, type = 'movie' }) => {
           <p className="white-space-normal text-xs md:text-sm font-bold flex justify-center items-center h-full text-center">
             {item?.title || item?.name}
           </p>
-          <p className="" onClick={saveShow}>
-            {like
+          <p onClick={saveShow}>
+            {isFavorite
               ? <FaHeart className='absolute top-4 left-4 text-red-600 text-xl' />
               : <FaRegHeart className='absolute top-4 left-4 text-red-600 text-xl' />
             }
