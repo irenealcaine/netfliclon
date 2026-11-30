@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import RowActors from '../components/RowActors'
 import RowSimilars from '../components/RowSimilars'
+import FavoriteButton from '../components/FavoriteButton'
 import placeholder from '../images/placeholder.jpg'
 
 const TvShowDetails = () => {
@@ -42,11 +43,12 @@ const TvShowDetails = () => {
           <div className='md:w-3/4 w-full'>
             <h1 className="text-3xl md:text-5xl font-bold">{show?.name}</h1>
             <h1 className="text-lg md:text-2xl font-bold">{show?.tagline}</h1>
-            <div className="my-4 ">
+            <div className="my-4 flex items-center">
               <Link to={`/details/video`}>
                 <button className='border bg-gray-300 text-black border-gray-300 py-2 px-5 rounded mr-4'>Reproducir</button>
               </Link>
-              <button className='border text-white border-gray-300 py-2 px-5 rounded mt-4 md:mt-0'>Ver mas tarde</button>
+              <button className='border text-white border-gray-300 py-2 px-5 rounded mr-4'>Ver mas tarde</button>
+              <FavoriteButton item={show} />
             </div>
             <p className="w-full md:max-w-[80%] lg:max-w-[70%] xl:max-w-[55%] text-gray-200 indent-8 text-justify">{show?.overview}</p>
             <p className='text-sm text-gray-400 font-bold mt-4'>{show?.first_air_date}</p>
