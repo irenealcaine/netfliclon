@@ -2,7 +2,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import Slider from './Slider'
 
-const DataRow = ({ title, icon, fetchURL, imageField = 'backdrop_path', renderItem }) => {
+const DataRow = ({ title, icon, fetchURL, imageField = 'backdrop_path', renderItem, seeAll = true }) => {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -48,7 +48,7 @@ const DataRow = ({ title, icon, fetchURL, imageField = 'backdrop_path', renderIt
 
   if (!visibleItems.length) return null
 
-  const seeAllLink = `/browse?title=${encodeURIComponent(title)}&url=${encodeURIComponent(fetchURL)}`
+  const seeAllLink = seeAll ? `/browse?title=${encodeURIComponent(title)}&url=${encodeURIComponent(fetchURL)}` : null
 
   return (
     <Slider title={title} icon={icon} seeAllLink={seeAllLink}>

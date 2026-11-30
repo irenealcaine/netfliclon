@@ -14,6 +14,7 @@ const RowActors = ({ title, fetchURL }) => {
       title={title}
       fetchURL={fetchURL}
       imageField='profile_path'
+      seeAll={false}
       renderItem={(actor) => (
         <Link to={`/person/${actor?.id}`}>
           <div className='w-[120px] md:w-[180px] cursor-pointer p-2'>

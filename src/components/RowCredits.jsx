@@ -14,6 +14,7 @@ const RowCredits = ({ title, fetchURL, type = 'movie' }) => {
       title={title}
       fetchURL={fetchURL}
       imageField='poster_path'
+      seeAll={false}
       renderItem={(credit) => (
         <Link to={type === 'tv' ? `/details/tv/${credit?.id}` : `/details/${credit?.id}`}>
           <div className='w-[120px] md:w-[180px] cursor-pointer p-2'>
