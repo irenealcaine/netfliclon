@@ -5,6 +5,7 @@ import { MdArrowBack, MdCalendarToday, MdLocationOn } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import RowCredits from '../components/RowCredits'
 import FavoriteButton from '../components/FavoriteButton'
+import ImageGallery from '../components/ImageGallery'
 
 const formatDate = (dateStr) => {
   if (!dateStr) return null
@@ -16,6 +17,7 @@ const BIO_LIMIT = 400
 const PersonDetails = () => {
   const { id } = useParams()
   const [person, setPerson] = useState(null)
+  const [images, setImages] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [showFullBio, setShowFullBio] = useState(false)
@@ -27,6 +29,7 @@ const PersonDetails = () => {
     setLoading(true)
     setError(false)
     setPerson(null)
+    setImages([])
     setShowFullBio(false)
     axios.get(`https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=es-ES`)
       .then((res) => {
@@ -40,6 +43,11 @@ const PersonDetails = () => {
       .finally(() => {
         if (active) setLoading(false)
       })
+    axios.get(`https://api.themoviedb.org/3/person/${id}/images?api_key=${key}`)
+      .then((res) => {
+        if (active) setImages(res.data.profiles || [])
+      })
+      .catch(() => {})
     return () => { active = false }
   }, [id, key])
 
@@ -138,6 +146,7 @@ const PersonDetails = () => {
       </div>
 
       <div className='mt-8'>
+        <ImageGallery title='Fotos' images={images} />
         <RowCredits title='Participaciones en películas' fetchURL={requests.requestCredits} />
         <RowCredits title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
       </div>

@@ -7,6 +7,7 @@ import RowActors from '../components/RowActors'
 import RowSimilars from '../components/RowSimilars'
 import FavoriteButton from '../components/FavoriteButton'
 import WatchLaterButton from '../components/WatchLaterButton'
+import ImageGallery from '../components/ImageGallery'
 import placeholder from '../images/placeholder.jpg'
 
 const formatRuntime = (mins) => {
@@ -19,6 +20,7 @@ const formatRuntime = (mins) => {
 const Details = ({ type = 'movie' }) => {
   const { id } = useParams()
   const [data, setData] = useState(null)
+  const [images, setImages] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
@@ -30,6 +32,7 @@ const Details = ({ type = 'movie' }) => {
     setLoading(true)
     setError(false)
     setData(null)
+    setImages([])
     axios.get(`https://api.themoviedb.org/3/${media}/${id}?api_key=${key}&language=es-ES`)
       .then((res) => {
         if (!active) return
@@ -42,6 +45,14 @@ const Details = ({ type = 'movie' }) => {
       .finally(() => {
         if (active) setLoading(false)
       })
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}/images?api_key=${key}`)
+      .then((res) => {
+        if (!active) return
+        const backdrops = res.data.backdrops || []
+        const posters = res.data.posters || []
+        setImages([...backdrops, ...posters])
+      })
+      .catch(() => {})
     return () => { active = false }
   }, [id, media, key])
 
@@ -171,6 +182,7 @@ const Details = ({ type = 'movie' }) => {
         </div>
 
         <div className='mt-8'>
+          <ImageGallery title='Galería' images={images} />
           <RowActors title='Actores' fetchURL={requests.requestActors} />
           <RowSimilars title={type === 'tv' ? 'Series similares' : 'Películas similares'} type={type} fetchURL={requests.requestSimilars} />
         </div>
