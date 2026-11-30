@@ -17,10 +17,35 @@ const formatRuntime = (mins) => {
   return `${h}h ${m}min`
 }
 
+const getAvatarUrl = (path) => {
+  if (!path) return null
+  if (path.startsWith('/http')) return path.slice(1)
+  if (path.startsWith('http')) return path
+  return `https://image.tmdb.org/t/p/w200${path}`
+}
+
+const langNames = typeof Intl !== 'undefined' && Intl.DisplayNames
+  ? new Intl.DisplayNames(['es'], { type: 'language' })
+  : null
+
+const getLangName = (code) => {
+  if (!code || !langNames) return code
+  try {
+    const name = langNames.of(code)
+    return name ? name.charAt(0).toUpperCase() + name.slice(1) : code
+  } catch {
+    return code
+  }
+}
+
 const Details = ({ type = 'movie' }) => {
   const { id } = useParams()
   const [data, setData] = useState(null)
   const [images, setImages] = useState([])
+  const [reviews, setReviews] = useState([])
+  const [expandedReview, setExpandedReview] = useState(null)
+  const [langFilter, setLangFilter] = useState('')
+  const [ratingFilter, setRatingFilter] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
@@ -33,6 +58,10 @@ const Details = ({ type = 'movie' }) => {
     setError(false)
     setData(null)
     setImages([])
+    setReviews([])
+    setExpandedReview(null)
+    setLangFilter('')
+    setRatingFilter(0)
     axios.get(`https://api.themoviedb.org/3/${media}/${id}?api_key=${key}&language=es-ES`)
       .then((res) => {
         if (!active) return
@@ -51,6 +80,11 @@ const Details = ({ type = 'movie' }) => {
         const backdrops = res.data.backdrops || []
         const posters = res.data.posters || []
         setImages([...backdrops, ...posters])
+      })
+      .catch(() => {})
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}/reviews?api_key=${key}`)
+      .then((res) => {
+        if (active) setReviews(res.data.results || [])
       })
       .catch(() => {})
     return () => { active = false }
@@ -93,6 +127,15 @@ const Details = ({ type = 'movie' }) => {
   const year = releaseDate ? releaseDate.slice(0, 4) : null
   const genres = data.genres || []
   const runtimeText = type === 'movie' ? formatRuntime(data.runtime) : null
+
+  const availableLangs = [...new Set(reviews.map((r) => r.iso_639_1).filter(Boolean))]
+    .map((code) => ({ code, name: getLangName(code) }))
+
+  const filteredReviews = reviews.filter((review) => {
+    if (langFilter && review.iso_639_1 !== langFilter) return false
+    if (ratingFilter && (!review.author_details?.rating || review.author_details.rating < ratingFilter)) return false
+    return true
+  })
 
   const requests = {
     requestActors: `https://api.themoviedb.org/3/${media}/${id}/credits?api_key=${key}&language=es-ES`,
@@ -186,6 +229,89 @@ const Details = ({ type = 'movie' }) => {
           <RowActors title='Actores' fetchURL={requests.requestActors} />
           <RowSimilars title={type === 'tv' ? 'Series similares' : 'Películas similares'} type={type} fetchURL={requests.requestSimilars} />
         </div>
+
+        {reviews.length > 0 && (
+          <section className='px-4 md:px-12 mt-8'>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Reseñas</h2>
+
+            <div className='flex flex-wrap gap-3 mb-4'>
+              <select
+                value={langFilter}
+                onChange={(e) => setLangFilter(e.target.value)}
+                className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
+              >
+                <option value=''>Todos los idiomas</option>
+                {availableLangs.map((l) => (
+                  <option key={l.code} value={l.code}>{l.name}</option>
+                ))}
+              </select>
+
+              <select
+                value={ratingFilter}
+                onChange={(e) => setRatingFilter(Number(e.target.value))}
+                className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
+              >
+                <option value={0}>Todas las notas</option>
+                <option value={5}>5 o más</option>
+                <option value={6}>6 o más</option>
+                <option value={7}>7 o más</option>
+                <option value={8}>8 o más</option>
+                <option value={9}>9 o más</option>
+              </select>
+            </div>
+
+            {filteredReviews.length === 0 ? (
+              <p className='text-gray-400'>No hay reseñas que coincidan con los filtros</p>
+            ) : (
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                {filteredReviews.map((review) => {
+                  const isExpanded = expandedReview === review.id
+                  const isLong = review.content?.length > 400
+                  const content = isLong && !isExpanded ? review.content.slice(0, 400) + '...' : review.content
+                  const avatar = getAvatarUrl(review.author_details?.avatar_path)
+                  const rating = review.author_details?.rating
+                  const date = review.created_at
+                    ? new Date(review.created_at).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })
+                    : null
+
+                  return (
+                    <div key={review.id} className='bg-white/5 border border-white/10 rounded-lg p-4'>
+                      <div className='flex items-center gap-3 mb-3'>
+                        {avatar ? (
+                          <img
+                            src={avatar}
+                            alt={review.author}
+                            className='w-10 h-10 rounded-full object-cover'
+                            onError={(e) => { e.currentTarget.style.display = 'none' }}
+                          />
+                        ) : (
+                          <div className='w-10 h-10 rounded-full bg-red-600 flex items-center justify-center font-bold text-lg'>
+                            {review.author?.[0]?.toUpperCase()}
+                          </div>
+                        )}
+                        <div className='flex-1'>
+                          <p className='font-bold text-sm md:text-base'>{review.author}</p>
+                          {date && <p className='text-gray-400 text-xs'>{date}</p>}
+                        </div>
+                        {rating ? (
+                          <span className='flex items-center gap-1 text-yellow-400 text-sm font-semibold shrink-0'>
+                            <MdStar size={16} /> {rating}
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className='text-gray-200 text-sm md:text-base leading-relaxed'>{content}</p>
+                      {isLong && (
+                        <button onClick={() => setExpandedReview(isExpanded ? null : review.id)} className='text-red-500 hover:underline text-sm mt-2 cursor-pointer'>
+                          {isExpanded ? 'Leer menos' : 'Leer más'}
+                        </button>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </div>
   )
