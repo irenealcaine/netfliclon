@@ -73,12 +73,13 @@ const Main = ({ type = 'movie' }) => {
   }, [fetchURL])
 
   const movie = featured[index]
+  const movieId = movie?.id
 
   useEffect(() => {
-    if (!movie) return
+    if (!movieId) return
     let active = true
     setTrailerKey(null)
-    axios.get(`https://api.themoviedb.org/3/${media}/${movie.id}/videos?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/${media}/${movieId}/videos?api_key=${key}&language=es-ES`)
       .then((res) => {
         if (!active) return
         const trailer = (res.data.results || []).find((v) => v.type === 'Trailer' && v.site === 'YouTube')
@@ -88,7 +89,7 @@ const Main = ({ type = 'movie' }) => {
         if (active) setTrailerKey(null)
       })
     return () => { active = false }
-  }, [movie?.id, media, key])
+  }, [movieId, media, key])
 
   useEffect(() => {
     if (featured.length <= 1) return
