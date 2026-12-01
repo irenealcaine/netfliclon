@@ -1,12 +1,14 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai'
 import { MdSearch } from 'react-icons/md'
 
 
 const NavBar = () => {
   const { user, logOut } = UserAuth()
+  const { language, setLanguage } = useLanguage()
   const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState('')
   const [open, setOpen] = useState(false)
@@ -41,6 +43,21 @@ const NavBar = () => {
     </div>
   )
 
+  const languageSelect = (
+    <select
+      value={language}
+      onChange={(e) => setLanguage(e.target.value)}
+      className='bg-black/40 border border-white/20 rounded-full text-white px-3 py-1.5 text-sm focus:outline-none focus:border-red-600 cursor-pointer'
+    >
+      <option value='es-ES'>Español</option>
+      <option value='en-US'>English</option>
+      <option value='fr-FR'>Français</option>
+      <option value='de-DE'>Deutsch</option>
+      <option value='it-IT'>Italiano</option>
+      <option value='pt-BR'>Português</option>
+    </select>
+  )
+
   const authButtons = user?.email ? (
     <>
       <Link to='/account' onClick={() => setOpen(false)}>
@@ -70,6 +87,7 @@ const NavBar = () => {
         </div>
 
         <div className='hidden md:flex items-center gap-4 flex-1 justify-end'>
+          {languageSelect}
           {searchInput}
           <div className='flex items-center gap-3'>
             {authButtons}
@@ -85,6 +103,7 @@ const NavBar = () => {
         <div className='md:hidden px-4 pb-4'>
           <div className='flex flex-col gap-4 bg-black/95 rounded-xl p-4 border border-white/10 shadow-xl'>
             <Link to='/explore' onClick={() => setOpen(false)} className='text-white font-semibold'>Explorar</Link>
+            {languageSelect}
             {searchInput}
             <div className='flex flex-col gap-3'>
               {authButtons}

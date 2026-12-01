@@ -3,44 +3,47 @@ import { useSearchParams } from 'react-router-dom'
 import Main from '../components/Main'
 import Row from '../components/Row'
 import MyList from '../components/MyList'
-import requests from '../Requests'
-
-const movieRows = [
-  { id: 'upcoming', title: 'Novedades', url: requests.requestUpcoming },
-  { id: 'nowplaying', title: 'En cartelera', url: requests.requestNowPlaying },
-  { id: 'popular', title: 'Populares', url: requests.requestPopular },
-  { id: 'trending', title: 'Tendencias', url: requests.requestTrending },
-  { id: 'top', title: 'Mejor valoradas', url: requests.requestTopRated },
-  { id: 'action', title: 'Acción', url: requests.requestAction, genre: true },
-  { id: 'comedy', title: 'Comedia', url: requests.requestComedy, genre: true },
-  { id: 'horror', title: 'Terror', url: requests.requestHorror, genre: true },
-  { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSciFi, genre: true },
-  { id: 'animation', title: 'Animación', url: requests.requestAnimation, genre: true },
-  { id: 'romance', title: 'Romance', url: requests.requestRomance, genre: true },
-  { id: 'crime', title: 'Crimen y suspenso', url: requests.requestCrime, genre: true },
-  { id: 'voted', title: 'Las más votadas', url: requests.requestMostVoted },
-]
-
-const seriesRows = [
-  { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
-  { id: 'airingtoday', title: 'En emisión hoy', url: requests.requestSeriesAiringToday },
-  { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
-  { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
-  { id: 'trendingday', title: 'Tendencias del día', url: requests.requestSeriesTrendingDay },
-  { id: 'top', title: 'Mejor valoradas', url: requests.requestSeriesTopRated },
-  { id: 'action', title: 'Acción', url: requests.requestSeriesAction, genre: true },
-  { id: 'comedy', title: 'Comedia', url: requests.requestSeriesComedy, genre: true },
-  { id: 'drama', title: 'Drama', url: requests.requestSeriesDrama, genre: true },
-  { id: 'mystery', title: 'Misterio', url: requests.requestSeriesMystery, genre: true },
-  { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSeriesSciFi, genre: true },
-  { id: 'animation', title: 'Animación', url: requests.requestSeriesAnimation, genre: true },
-  { id: 'crime', title: 'Crimen', url: requests.requestSeriesCrime, genre: true },
-  { id: 'voted', title: 'Las más votadas', url: requests.requestSeriesMostVoted },
-]
+import getRequests from '../Requests'
+import { useLanguage } from '../context/LanguageContext'
 
 const Home = () => {
   const [searchParams, setSearchParams] = useSearchParams()
+  const { language } = useLanguage()
+  const requests = getRequests(language)
   const tab = searchParams.get('tab') === 'series' ? 'series' : 'movies'
+
+  const movieRows = [
+    { id: 'upcoming', title: 'Novedades', url: requests.requestUpcoming },
+    { id: 'nowplaying', title: 'En cartelera', url: requests.requestNowPlaying },
+    { id: 'popular', title: 'Populares', url: requests.requestPopular },
+    { id: 'trending', title: 'Tendencias', url: requests.requestTrending },
+    { id: 'top', title: 'Mejor valoradas', url: requests.requestTopRated },
+    { id: 'action', title: 'Acción', url: requests.requestAction, genre: true },
+    { id: 'comedy', title: 'Comedia', url: requests.requestComedy, genre: true },
+    { id: 'horror', title: 'Terror', url: requests.requestHorror, genre: true },
+    { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSciFi, genre: true },
+    { id: 'animation', title: 'Animación', url: requests.requestAnimation, genre: true },
+    { id: 'romance', title: 'Romance', url: requests.requestRomance, genre: true },
+    { id: 'crime', title: 'Crimen y suspenso', url: requests.requestCrime, genre: true },
+    { id: 'voted', title: 'Las más votadas', url: requests.requestMostVoted },
+  ]
+
+  const seriesRows = [
+    { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
+    { id: 'airingtoday', title: 'En emisión hoy', url: requests.requestSeriesAiringToday },
+    { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
+    { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
+    { id: 'trendingday', title: 'Tendencias del día', url: requests.requestSeriesTrendingDay },
+    { id: 'top', title: 'Mejor valoradas', url: requests.requestSeriesTopRated },
+    { id: 'action', title: 'Acción', url: requests.requestSeriesAction, genre: true },
+    { id: 'comedy', title: 'Comedia', url: requests.requestSeriesComedy, genre: true },
+    { id: 'drama', title: 'Drama', url: requests.requestSeriesDrama, genre: true },
+    { id: 'mystery', title: 'Misterio', url: requests.requestSeriesMystery, genre: true },
+    { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSeriesSciFi, genre: true },
+    { id: 'animation', title: 'Animación', url: requests.requestSeriesAnimation, genre: true },
+    { id: 'crime', title: 'Crimen', url: requests.requestSeriesCrime, genre: true },
+    { id: 'voted', title: 'Las más votadas', url: requests.requestSeriesMostVoted },
+  ]
 
   const rows = tab === 'series' ? seriesRows : movieRows
   const type = tab === 'series' ? 'tv' : 'movie'

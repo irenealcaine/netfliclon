@@ -6,10 +6,11 @@ import placeholder from '../images/placeholder.jpg'
 import RowCredits from '../components/RowCredits'
 import FavoriteButton from '../components/FavoriteButton'
 import ImageGallery from '../components/ImageGallery'
+import { useLanguage } from '../context/LanguageContext'
 
-const formatDate = (dateStr) => {
+const formatDate = (dateStr, language) => {
   if (!dateStr) return null
-  return new Date(dateStr + 'T00:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Date(dateStr + 'T00:00:00').toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 const BIO_LIMIT = 400
@@ -24,6 +25,7 @@ const PersonDetails = () => {
   const [knownFor, setKnownFor] = useState([])
 
   const key = process.env.REACT_APP_API_KEY
+  const { language } = useLanguage()
 
   useEffect(() => {
     let active = true
@@ -33,7 +35,7 @@ const PersonDetails = () => {
     setImages([])
     setKnownFor([])
     setShowFullBio(false)
-    axios.get(`https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/person/${id}?api_key=${key}&language=${language}`)
       .then((res) => {
         if (!active) return
         setPerson(res.data)
@@ -50,7 +52,7 @@ const PersonDetails = () => {
         if (active) setImages(res.data.profiles || [])
       })
       .catch(() => {})
-    axios.get(`https://api.themoviedb.org/3/person/${id}/combined_credits?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/person/${id}/combined_credits?api_key=${key}&language=${language}`)
       .then((res) => {
         if (!active) return
         const cast = (res.data.cast || []).filter((item) => item.poster_path || item.backdrop_path)
@@ -61,7 +63,7 @@ const PersonDetails = () => {
         if (active) setKnownFor([])
       })
     return () => { active = false }
-  }, [id, key])
+  }, [id, key, language])
 
   const imageOnErrorHandler = (event) => {
     event.currentTarget.src = placeholder
@@ -98,8 +100,8 @@ const PersonDetails = () => {
   const bioText = isLongBio && !showFullBio ? person.biography.slice(0, BIO_LIMIT) + '...' : person.biography
 
   const requests = {
-    requestCredits: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${key}&language=es-ES`,
-    requestTvCredits: `https://api.themoviedb.org/3/person/${id}/tv_credits?api_key=${key}&language=es-ES`,
+    requestCredits: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${key}&language=${language}`,
+    requestTvCredits: `https://api.themoviedb.org/3/person/${id}/tv_credits?api_key=${key}&language=${language}`,
   }
 
   return (
@@ -133,7 +135,7 @@ const PersonDetails = () => {
               {person.birthday && (
                 <span className='flex items-center gap-1'>
                   <MdCalendarToday className='text-red-600' />
-                  {formatDate(person.birthday)} - {person.deathday ? formatDate(person.deathday) : 'Presente'}
+                  {formatDate(person.birthday, language)} - {person.deathday ? formatDate(person.deathday, language) : 'Presente'}
                 </span>
               )}
               {person.place_of_birth && (

@@ -11,6 +11,7 @@ import WatchLaterButton from '../components/WatchLaterButton'
 import ImageGallery from '../components/ImageGallery'
 import Slider from '../components/Slider'
 import Movie from '../components/Movie'
+import { useLanguage } from '../context/LanguageContext'
 import placeholder from '../images/placeholder.jpg'
 
 const formatRuntime = (mins) => {
@@ -62,6 +63,7 @@ const Details = ({ type = 'movie' }) => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
+  const { language } = useLanguage()
 
   useEffect(() => {
     let active = true
@@ -80,7 +82,7 @@ const Details = ({ type = 'movie' }) => {
     setLangFilter('')
     setRatingFilter(0)
     setShowAllVideos(false)
-    axios.get(`https://api.themoviedb.org/3/${media}/${id}?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}?api_key=${key}&language=${language}`)
       .then((res) => {
         if (!active) return
         setData(res.data)
@@ -127,7 +129,7 @@ const Details = ({ type = 'movie' }) => {
       })
       .catch(() => {})
     return () => { active = false }
-  }, [id, media, key])
+  }, [id, media, key, language])
 
   useEffect(() => {
     const collectionId = data?.belongs_to_collection?.id
@@ -136,7 +138,7 @@ const Details = ({ type = 'movie' }) => {
       return
     }
     let active = true
-    axios.get(`https://api.themoviedb.org/3/collection/${collectionId}?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/collection/${collectionId}?api_key=${key}&language=${language}`)
       .then((res) => {
         if (active) setCollection(res.data)
       })
@@ -144,13 +146,13 @@ const Details = ({ type = 'movie' }) => {
         if (active) setCollection(null)
       })
     return () => { active = false }
-  }, [data?.belongs_to_collection?.id, key])
+  }, [data?.belongs_to_collection?.id, key, language])
 
   useEffect(() => {
     if (media !== 'tv' || !selectedSeason || !data) return
     let active = true
     setLoadingEpisodes(true)
-    axios.get(`https://api.themoviedb.org/3/tv/${id}/season/${selectedSeason}?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/tv/${id}/season/${selectedSeason}?api_key=${key}&language=${language}`)
       .then((res) => {
         if (active) setEpisodes(res.data.episodes || [])
       })
@@ -161,7 +163,7 @@ const Details = ({ type = 'movie' }) => {
         if (active) setLoadingEpisodes(false)
       })
     return () => { active = false }
-  }, [id, selectedSeason, media, key, data])
+  }, [id, selectedSeason, media, key, data, language])
 
   const imageOnErrorHandler = (event) => {
     event.currentTarget.src = placeholder
@@ -220,8 +222,8 @@ const Details = ({ type = 'movie' }) => {
   if (externalIds?.instagram_id) externalLinks.push({ label: 'Instagram', url: `https://www.instagram.com/${externalIds.instagram_id}`, icon: <FaInstagram /> })
 
   const requests = {
-    requestActors: `https://api.themoviedb.org/3/${media}/${id}/credits?api_key=${key}&language=es-ES`,
-    requestSimilars: `https://api.themoviedb.org/3/${media}/${id}/similar?api_key=${key}&language=es-ES&page=1`,
+    requestActors: `https://api.themoviedb.org/3/${media}/${id}/credits?api_key=${key}&language=${language}`,
+    requestSimilars: `https://api.themoviedb.org/3/${media}/${id}/similar?api_key=${key}&language=${language}&page=1`,
   }
 
   return (
@@ -401,7 +403,7 @@ const Details = ({ type = 'movie' }) => {
                       )}
                       <p className='text-gray-400 text-xs mt-2'>
                         {episode.air_date
-                          ? new Date(episode.air_date + 'T00:00:00').toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })
+                          ? new Date(episode.air_date + 'T00:00:00').toLocaleDateString(language, { year: 'numeric', month: 'short', day: 'numeric' })
                           : ''}
                         {episode.runtime ? ` · ${episode.runtime} min` : ''}
                       </p>
@@ -497,7 +499,7 @@ const Details = ({ type = 'movie' }) => {
                   const avatar = getAvatarUrl(review.author_details?.avatar_path)
                   const rating = review.author_details?.rating
                   const date = review.created_at
-                    ? new Date(review.created_at).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })
+                    ? new Date(review.created_at).toLocaleDateString(language, { year: 'numeric', month: 'short', day: 'numeric' })
                     : null
 
                   return (

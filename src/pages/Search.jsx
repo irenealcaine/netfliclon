@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { MdArrowBack, MdSearchOff, MdMovie, MdTv, MdPeople } from 'react-icons/md'
 import Movie from '../components/Movie'
+import { useLanguage } from '../context/LanguageContext'
 import placeholder from '../images/placeholder.jpg'
 
 const normalize = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -13,6 +14,7 @@ const Search = () => {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(true)
   const key = process.env.REACT_APP_API_KEY
+  const { language } = useLanguage()
 
   useEffect(() => {
     if (!query) {
@@ -23,7 +25,7 @@ const Search = () => {
     let active = true
     setLoading(true)
     const searchQuery = normalize(query)
-    axios.get(`https://api.themoviedb.org/3/search/multi?api_key=${key}&language=es-ES&query=${encodeURIComponent(searchQuery)}&include_adult=false&page=1`)
+    axios.get(`https://api.themoviedb.org/3/search/multi?api_key=${key}&language=${language}&query=${encodeURIComponent(searchQuery)}&include_adult=false&page=1`)
       .then((res) => {
         if (active) setResults(res.data.results || [])
       })
@@ -35,7 +37,7 @@ const Search = () => {
       })
     return () => { active = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query])
+  }, [query, language])
 
   const movies = results.filter((item) => item.media_type === 'movie' && item.backdrop_path)
   const series = results.filter((item) => item.media_type === 'tv' && item.backdrop_path)

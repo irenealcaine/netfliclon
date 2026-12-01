@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MdArrowBack, MdSearchOff } from 'react-icons/md'
 import Movie from '../components/Movie'
+import { useLanguage } from '../context/LanguageContext'
 
 const currentYear = new Date().getFullYear()
 const YEARS = Array.from({ length: currentYear - 1899 }, (_, i) => currentYear - i)
@@ -39,10 +40,11 @@ const Explore = () => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
+  const { language } = useLanguage()
 
   useEffect(() => {
     let active = true
-    axios.get(`https://api.themoviedb.org/3/genre/${media}/list?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/genre/${media}/list?api_key=${key}&language=${language}`)
       .then((res) => {
         if (active) setGenres(res.data.genres || [])
       })
@@ -50,7 +52,7 @@ const Explore = () => {
         if (active) setGenres([])
       })
     return () => { active = false }
-  }, [media, key])
+  }, [media, key, language])
 
   const changeType = (value) => {
     if (value === type) return
@@ -63,7 +65,7 @@ const Explore = () => {
   const buildUrl = (pageNum) => {
     const params = new URLSearchParams()
     params.set('api_key', key)
-    params.set('language', 'es-ES')
+    params.set('language', language)
     params.set('sort_by', sortBy)
     params.set('page', String(pageNum))
     if (genreId) params.set('with_genres', genreId)
@@ -91,7 +93,7 @@ const Explore = () => {
       })
     return () => { active = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [media, genreId, year, rating, sortBy, key])
+  }, [media, genreId, year, rating, sortBy, key, language])
 
   const loadMore = () => {
     const next = page + 1

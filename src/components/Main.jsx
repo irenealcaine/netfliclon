@@ -3,7 +3,8 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaPlay, FaStar } from 'react-icons/fa'
 import { AiOutlineInfoCircle } from 'react-icons/ai'
-import requests from '../Requests'
+import getRequests from '../Requests'
+import { useLanguage } from '../context/LanguageContext'
 import WatchLaterButton from './WatchLaterButton'
 import FavoriteButton from './FavoriteButton'
 import placeholder from '../images/placeholder.jpg'
@@ -21,7 +22,8 @@ const Main = ({ type = 'movie' }) => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
-  const fetchURL = type === 'movie' ? requests.requestPopular : requests.requestSeriesPopular
+  const { language } = useLanguage()
+  const fetchURL = type === 'movie' ? getRequests(language).requestPopular : getRequests(language).requestSeriesPopular
 
   useEffect(() => {
     let active = true
@@ -45,7 +47,7 @@ const Main = ({ type = 'movie' }) => {
 
   useEffect(() => {
     let active = true
-    axios.get(`https://api.themoviedb.org/3/genre/${media}/list?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/genre/${media}/list?api_key=${key}&language=${language}`)
       .then((res) => {
         if (active) setGenres(res.data.genres || [])
       })
@@ -53,7 +55,7 @@ const Main = ({ type = 'movie' }) => {
         if (active) setGenres([])
       })
     return () => { active = false }
-  }, [media, key])
+  }, [media, key, language])
 
   const movie = featured[index]
   const movieId = movie?.id
@@ -62,7 +64,7 @@ const Main = ({ type = 'movie' }) => {
     if (!movieId) return
     let active = true
     setTrailerKey(null)
-    axios.get(`https://api.themoviedb.org/3/${media}/${movieId}/videos?api_key=${key}&language=es-ES`)
+    axios.get(`https://api.themoviedb.org/3/${media}/${movieId}/videos?api_key=${key}&language=${language}`)
       .then((res) => {
         if (!active) return
         const trailer = (res.data.results || []).find((v) => v.type === 'Trailer' && v.site === 'YouTube')
@@ -72,7 +74,7 @@ const Main = ({ type = 'movie' }) => {
         if (active) setTrailerKey(null)
       })
     return () => { active = false }
-  }, [movieId, media, key])
+  }, [movieId, media, key, language])
 
   useEffect(() => {
     if (featured.length <= 1) return

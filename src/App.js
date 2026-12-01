@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthContextProvider } from "./context/AuthContext";
+import { LanguageProvider } from "./context/LanguageContext";
 import Account from "./pages/Account";
 import Details from './pages/Details'
 import PersonDetails from "./pages/PersonDetails";
@@ -18,8 +19,9 @@ function App() {
   return (
     <>
       <AuthContextProvider>
-        <NavBar />
-        <Routes>
+        <LanguageProvider>
+          <NavBar />
+          <Routes>
           <Route exact path='/' element={<Home />} />
           <Route path='/login' element={<LogIn />} />
           <Route path='/search' element={<Search />} />
@@ -32,6 +34,7 @@ function App() {
           <Route path='/person/:id' element={<PersonDetails />} />
           <Route path='/details/video' element={<Video />} />
         </Routes>
+        </LanguageProvider>
       </AuthContextProvider>
     </>
   );
