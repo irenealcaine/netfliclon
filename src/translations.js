@@ -85,6 +85,7 @@ const translations = {
     'misc.couldNotLoadTitle': 'No se pudo cargar este título',
     'misc.couldNotLoadPerson': 'No se pudo cargar esta persona',
     'misc.backToHome': 'Volver al inicio',
+    'misc.skipToContent': 'Saltar al contenido',
 
     'filter.allGenres': 'Todos los géneros',
     'filter.allYears': 'Todos los años',
@@ -189,6 +190,7 @@ const translations = {
     'misc.couldNotLoadTitle': "Couldn't load this title",
     'misc.couldNotLoadPerson': "Couldn't load this person",
     'misc.backToHome': 'Back to home',
+    'misc.skipToContent': 'Skip to content',
 
     'filter.allGenres': 'All genres',
     'filter.allYears': 'All years',
@@ -293,6 +295,7 @@ const translations = {
     'misc.couldNotLoadTitle': 'Impossible de charger ce titre',
     'misc.couldNotLoadPerson': 'Impossible de charger cette personne',
     'misc.backToHome': "Retour à l'accueil",
+    'misc.skipToContent': 'Aller au contenu',
 
     'filter.allGenres': 'Tous les genres',
     'filter.allYears': 'Toutes les années',
@@ -397,6 +400,7 @@ const translations = {
     'misc.couldNotLoadTitle': 'Titel konnte nicht geladen werden',
     'misc.couldNotLoadPerson': 'Person konnte nicht geladen werden',
     'misc.backToHome': 'Zurück zur Startseite',
+    'misc.skipToContent': 'Zum Inhalt springen',
 
     'filter.allGenres': 'Alle Genres',
     'filter.allYears': 'Alle Jahre',
@@ -501,6 +505,7 @@ const translations = {
     'misc.couldNotLoadTitle': 'Impossibile caricare questo titolo',
     'misc.couldNotLoadPerson': 'Impossibile caricare questa persona',
     'misc.backToHome': 'Torna alla home',
+    'misc.skipToContent': 'Vai al contenuto',
 
     'filter.allGenres': 'Tutti i generi',
     'filter.allYears': 'Tutti gli anni',
@@ -605,6 +610,7 @@ const translations = {
     'misc.couldNotLoadTitle': 'Não foi possível carregar este título',
     'misc.couldNotLoadPerson': 'Não foi possível carregar esta pessoa',
     'misc.backToHome': 'Voltar ao início',
+    'misc.skipToContent': 'Pular para o conteúdo',
 
     'filter.allGenres': 'Todos os gêneros',
     'filter.allYears': 'Todos os anos',

@@ -78,6 +78,7 @@ const Main = ({ type = 'movie' }) => {
 
   useEffect(() => {
     if (featured.length <= 1) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const interval = setInterval(() => {
       setIndex((i) => (i + 1) % featured.length)
     }, ROTATE_INTERVAL)

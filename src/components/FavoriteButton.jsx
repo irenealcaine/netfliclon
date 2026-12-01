@@ -50,6 +50,7 @@ const FavoriteButton = ({ item, type = 'movie' }) => {
   return (
     <button
       onClick={toggleFavorite}
+      aria-label={isFavorite ? t('btn.removeFavorite') : t('btn.addFavorite')}
       className='border border-gray-400 rounded-full p-2 cursor-pointer'
       title={isFavorite ? t('btn.removeFavorite') : t('btn.addFavorite')}
     >

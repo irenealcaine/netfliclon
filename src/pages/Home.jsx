@@ -70,12 +70,14 @@ const Home = () => {
       <div className='flex gap-6 px-4 md:px-12 pt-6'>
         <button
           onClick={() => changeTab('movies')}
+          aria-pressed={tab === 'movies'}
           className={`text-lg font-bold cursor-pointer ${tab === 'movies' ? 'text-white border-b-2 border-red-600' : 'text-gray-400 hover:text-white'}`}
         >
           {t('tab.movies')}
         </button>
         <button
           onClick={() => changeTab('series')}
+          aria-pressed={tab === 'series'}
           className={`text-lg font-bold cursor-pointer ${tab === 'series' ? 'text-white border-b-2 border-red-600' : 'text-gray-400 hover:text-white'}`}
         >
           {t('tab.series')}

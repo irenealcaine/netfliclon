@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { MdClose, MdChevronLeft, MdChevronRight } from 'react-icons/md'
 
 const Lightbox = ({ images = [], startIndex = 0, onClose }) => {
   const [index, setIndex] = useState(startIndex)
+  const closeRef = useRef(null)
 
   const prev = useCallback(() => {
     setIndex((i) => (i - 1 + images.length) % images.length)
@@ -13,10 +14,30 @@ const Lightbox = ({ images = [], startIndex = 0, onClose }) => {
   }, [images.length])
 
   useEffect(() => {
+    const prevFocus = document.activeElement
+    closeRef.current?.focus()
+
     const handleKey = (e) => {
-      if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowLeft') prev()
-      else if (e.key === 'ArrowRight') next()
+      if (e.key === 'Escape') {
+        onClose()
+      } else if (e.key === 'ArrowLeft') {
+        prev()
+      } else if (e.key === 'ArrowRight') {
+        next()
+      } else if (e.key === 'Tab') {
+        const dialog = closeRef.current?.closest('[role="dialog"]')
+        const focusable = dialog ? Array.from(dialog.querySelectorAll('button')) : []
+        if (focusable.length === 0) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
     window.addEventListener('keydown', handleKey)
     const prevOverflow = document.body.style.overflow
@@ -24,6 +45,7 @@ const Lightbox = ({ images = [], startIndex = 0, onClose }) => {
     return () => {
       window.removeEventListener('keydown', handleKey)
       document.body.style.overflow = prevOverflow
+      prevFocus?.focus()
     }
   }, [onClose, prev, next])
 
@@ -32,10 +54,10 @@ const Lightbox = ({ images = [], startIndex = 0, onClose }) => {
   const current = images[index]
 
   return (
-    <div className='fixed inset-0 z-[200] bg-black/95 flex flex-col' onClick={onClose}>
+    <div role='dialog' aria-modal='true' aria-label='Lightbox' className='fixed inset-0 z-[200] bg-black/95 flex flex-col' onClick={onClose}>
       <div className='flex items-center justify-between p-4' onClick={(e) => e.stopPropagation()}>
         <span className='text-white text-sm md:text-base'>{index + 1} / {images.length}</span>
-        <button onClick={onClose} aria-label='Cerrar' className='text-white hover:text-red-500 cursor-pointer'>
+        <button ref={closeRef} onClick={onClose} aria-label='Cerrar' className='text-white hover:text-red-500 cursor-pointer'>
           <MdClose size={28} />
         </button>
       </div>

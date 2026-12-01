@@ -21,19 +21,21 @@ function App() {
       <AuthContextProvider>
         <LanguageProvider>
           <NavBar />
-          <Routes>
-          <Route exact path='/' element={<Home />} />
-          <Route path='/login' element={<LogIn />} />
-          <Route path='/search' element={<Search />} />
-          <Route path='/browse' element={<Browse />} />
-          <Route path='/explore' element={<Explore />} />
-          <Route path='/signup' element={<SignUp />} />
-          <Route path='/account' element={<ProtectedRoute> <Account /></ProtectedRoute>} />
-          <Route path='/details/:id' element={<Details type='movie' />} />
-          <Route path='/details/tv/:id' element={<Details type='tv' />} />
-          <Route path='/person/:id' element={<PersonDetails />} />
-          <Route path='/details/video' element={<Video />} />
-        </Routes>
+          <main id="main" tabIndex={-1}>
+            <Routes>
+            <Route exact path='/' element={<Home />} />
+            <Route path='/login' element={<LogIn />} />
+            <Route path='/search' element={<Search />} />
+            <Route path='/browse' element={<Browse />} />
+            <Route path='/explore' element={<Explore />} />
+            <Route path='/signup' element={<SignUp />} />
+            <Route path='/account' element={<ProtectedRoute> <Account /></ProtectedRoute>} />
+            <Route path='/details/:id' element={<Details type='movie' />} />
+            <Route path='/details/tv/:id' element={<Details type='tv' />} />
+            <Route path='/person/:id' element={<PersonDetails />} />
+            <Route path='/details/video' element={<Video />} />
+            </Routes>
+          </main>
         </LanguageProvider>
       </AuthContextProvider>
     </>

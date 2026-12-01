@@ -74,12 +74,17 @@ const Movie = ({ item, type = 'movie' }) => {
           <p className="white-space-normal text-xs md:text-sm font-bold flex justify-center items-center h-full text-center">
             {item?.title || item?.name}
           </p>
-          <p onClick={saveShow}>
+          <button
+            type='button'
+            onClick={saveShow}
+            aria-label={isFavorite ? t('btn.removeFavorite') : t('btn.addFavorite')}
+            className='absolute top-4 left-4 cursor-pointer'
+          >
             {isFavorite
-              ? <FaHeart className='absolute top-4 left-4 text-red-600 text-xl' />
-              : <FaRegHeart className='absolute top-4 left-4 text-red-600 text-xl' />
+              ? <FaHeart className='text-red-600 text-xl' />
+              : <FaRegHeart className='text-red-600 text-xl' />
             }
-          </p>
+          </button>
         </div>
       </Link>
     </div>

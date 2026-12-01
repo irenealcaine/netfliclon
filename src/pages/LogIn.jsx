@@ -36,30 +36,36 @@ const LogIn = () => {
           <div className="max-w-[450px] h-[600px] mx-auto bg-black/75 text-white">
             <div className="max-w-[320px] mx-auto py-16">
               <h1 className="text-3xl font-bold">{t('nav.login')}</h1>
-              {error ? <p className='p-3 border-2 border-red-600 text-red-600 my-2 font-bold rounded'>{error}</p> : null}
+              {error ? <p role='alert' className='p-3 border-2 border-red-600 text-red-600 my-2 font-bold rounded'>{error}</p> : null}
               <form
                 onSubmit={handleSubmit}
                 className='w-ful flex flex-col py-4'>
+                <label htmlFor='login-email' className='sr-only'>Email</label>
                 <input
+                  id='login-email'
                   onChange={(e) => setEmail(e.target.value)}
                   type="email"
                   placeholder='Email'
                   autoComplete='email'
+                  aria-invalid={!!error}
                   className='p-3 my-2 bg-gray-700 rounded'
                 />
+                <label htmlFor='login-password' className='sr-only'>{t('auth.password')}</label>
                 <input
+                  id='login-password'
                   onChange={(e) => setPassword(e.target.value)}
                   type='password'
                   placeholder={t('auth.password')}
                   autoComplete='current-password'
+                  aria-invalid={!!error}
                   className='p-3 my-2 bg-gray-700 rounded'
                 />
-                <button className='bg-red-600 py-3 my-6 px-6 rounded font-bold'>{t('nav.login')}</button>
-                <div className="flex justify-between items-center text-sm text-gray-600">
-                  <p className=""><input type="checkbox" className="mr-2" />{t('auth.remember')}</p>
+                <button type='submit' className='bg-red-600 py-3 my-6 px-6 rounded font-bold'>{t('nav.login')}</button>
+                <div className="flex justify-between items-center text-sm text-gray-400">
+                  <label className=""><input type="checkbox" className="mr-2" />{t('auth.remember')}</label>
                   <p className="">{t('auth.help')}</p>
                 </div>
-                <p className="py-8"><span className="text-gray-600">{t('auth.noAccount')} </span>
+                <p className="py-8"><span className="text-gray-400">{t('auth.noAccount')} </span>
                   <Link to='/signup'>
                     {t('nav.signup')}
                   </Link>

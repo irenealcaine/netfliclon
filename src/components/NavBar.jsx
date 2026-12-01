@@ -80,7 +80,14 @@ const NavBar = () => {
   )
 
   return (
-    <div className='absolute top-0 left-0 w-full z-[100] bg-gradient-to-b from-black/90 via-black/50 to-transparent'>
+    <>
+      <a
+        href='#main'
+        className='sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-red-600 focus:text-white focus:px-4 focus:py-2 focus:rounded'
+      >
+        {t('misc.skipToContent')}
+      </a>
+      <div className='absolute top-0 left-0 w-full z-[100] bg-gradient-to-b from-black/90 via-black/50 to-transparent'>
       <div className='flex items-center justify-between px-4 py-3 md:px-8'>
         <div className='flex items-center gap-6'>
           <Link to='/'>
@@ -115,6 +122,7 @@ const NavBar = () => {
         </div>
       )}
     </div>
+    </>
   )
 }
 

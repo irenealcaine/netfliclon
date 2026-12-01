@@ -1,15 +1,16 @@
 {
   "short_name": "Netfliclon",
-  "name": "Netflix clon",
+  "name": "Netfliclon",
+  "description": "Descubre y busca películas y series online con información detallada, tráilers y reseñas.",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "type": "image/png"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
   "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "background_color": "#000000"
 }
