@@ -23,7 +23,7 @@ const Slider = ({ title, icon, seeAllLink, children }) => {
   }
 
   return (
-    <section className='relative'>
+    <section className='relative mb-6'>
       <div className='flex items-center justify-between px-4 md:px-12 pb-2'>
         <h2 className='text-white font-bold text-lg md:text-2xl flex items-center gap-2'>
           {icon}

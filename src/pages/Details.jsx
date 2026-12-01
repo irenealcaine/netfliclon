@@ -8,6 +8,8 @@ import RowSimilars from '../components/RowSimilars'
 import FavoriteButton from '../components/FavoriteButton'
 import WatchLaterButton from '../components/WatchLaterButton'
 import ImageGallery from '../components/ImageGallery'
+import Slider from '../components/Slider'
+import Movie from '../components/Movie'
 import placeholder from '../images/placeholder.jpg'
 
 const formatRuntime = (mins) => {
@@ -41,6 +43,7 @@ const getLangName = (code) => {
 const Details = ({ type = 'movie' }) => {
   const { id } = useParams()
   const [data, setData] = useState(null)
+  const [collection, setCollection] = useState(null)
   const [images, setImages] = useState([])
   const [videos, setVideos] = useState([])
   const [reviews, setReviews] = useState([])
@@ -59,6 +62,7 @@ const Details = ({ type = 'movie' }) => {
     setLoading(true)
     setError(false)
     setData(null)
+    setCollection(null)
     setImages([])
     setVideos([])
     setReviews([])
@@ -98,6 +102,23 @@ const Details = ({ type = 'movie' }) => {
       .catch(() => {})
     return () => { active = false }
   }, [id, media, key])
+
+  useEffect(() => {
+    const collectionId = data?.belongs_to_collection?.id
+    if (!collectionId) {
+      setCollection(null)
+      return
+    }
+    let active = true
+    axios.get(`https://api.themoviedb.org/3/collection/${collectionId}?api_key=${key}&language=es-ES`)
+      .then((res) => {
+        if (active) setCollection(res.data)
+      })
+      .catch(() => {
+        if (active) setCollection(null)
+      })
+    return () => { active = false }
+  }, [data?.belongs_to_collection?.id, key])
 
   const imageOnErrorHandler = (event) => {
     event.currentTarget.src = placeholder
@@ -236,11 +257,23 @@ const Details = ({ type = 'movie' }) => {
           </div>
         </div>
 
+        {collection && collection.parts?.length > 0 && (
+          <div className='mt-8'>
+            <Slider title={`Parte de la saga: ${collection.name}`}>
+              {collection.parts.filter((part) => part.backdrop_path).map((part) => (
+                <div key={part.id} role='listitem' className='shrink-0'>
+                  <Movie item={part} type='movie' />
+                </div>
+              ))}
+            </Slider>
+          </div>
+        )}
+
         <div className='mt-8'>
           <ImageGallery title='Galería' images={images} />
 
           {videos.length > 0 && (
-            <section className='px-4 md:px-12 mt-8'>
+            <section className='px-4 md:px-12 mt-8 mb-6'>
               <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Vídeos</h2>
               <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {visibleVideos.map((video) => (
