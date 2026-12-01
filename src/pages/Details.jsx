@@ -2,7 +2,8 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { MdArrowBack, MdCalendarToday, MdSchedule, MdStar, MdLanguage } from 'react-icons/md'
-import { FaPlay } from 'react-icons/fa'
+import { FaPlay, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa'
+import { SiImdb } from 'react-icons/si'
 import RowActors from '../components/RowActors'
 import RowSimilars from '../components/RowSimilars'
 import FavoriteButton from '../components/FavoriteButton'
@@ -48,6 +49,7 @@ const Details = ({ type = 'movie' }) => {
   const [videos, setVideos] = useState([])
   const [reviews, setReviews] = useState([])
   const [providers, setProviders] = useState([])
+  const [externalIds, setExternalIds] = useState(null)
   const [selectedSeason, setSelectedSeason] = useState(1)
   const [episodes, setEpisodes] = useState([])
   const [loadingEpisodes, setLoadingEpisodes] = useState(false)
@@ -71,6 +73,7 @@ const Details = ({ type = 'movie' }) => {
     setVideos([])
     setReviews([])
     setProviders([])
+    setExternalIds(null)
     setSelectedSeason(1)
     setEpisodes([])
     setExpandedReview(null)
@@ -116,6 +119,11 @@ const Details = ({ type = 'movie' }) => {
         if (!active) return
         const es = res.data.results?.ES
         setProviders(es?.flatrate || [])
+      })
+      .catch(() => {})
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}/external_ids?api_key=${key}`)
+      .then((res) => {
+        if (active) setExternalIds(res.data)
       })
       .catch(() => {})
     return () => { active = false }
@@ -165,7 +173,7 @@ const Details = ({ type = 'movie' }) => {
         <div className='w-full h-[50vh] min-h-[380px] bg-gray-900 animate-pulse' />
         <div className='px-4 md:px-12 -mt-24 relative z-10'>
           <div className='flex flex-col md:flex-row gap-6'>
-            <div className='w-36 md:w-64 h-52 md:h-96 bg-gray-800 animate-pulse rounded-lg' />
+            <div className='w-36 md:w-80 h-52 md:h-[480px] bg-gray-800 animate-pulse rounded-lg' />
             <div className='flex-1 space-y-4'>
               <div className='h-8 w-2/3 bg-gray-800 animate-pulse rounded' />
               <div className='h-4 w-1/3 bg-gray-800 animate-pulse rounded' />
@@ -205,6 +213,12 @@ const Details = ({ type = 'movie' }) => {
   const visibleVideos = showAllVideos ? videos : videos.slice(0, 2)
   const hasMoreVideos = videos.length > 2
 
+  const externalLinks = []
+  if (externalIds?.imdb_id) externalLinks.push({ label: 'IMDb', url: `https://www.imdb.com/title/${externalIds.imdb_id}`, icon: <SiImdb /> })
+  if (externalIds?.twitter_id) externalLinks.push({ label: 'Twitter', url: `https://twitter.com/${externalIds.twitter_id}`, icon: <FaTwitter /> })
+  if (externalIds?.facebook_id) externalLinks.push({ label: 'Facebook', url: `https://www.facebook.com/${externalIds.facebook_id}`, icon: <FaFacebook /> })
+  if (externalIds?.instagram_id) externalLinks.push({ label: 'Instagram', url: `https://www.instagram.com/${externalIds.instagram_id}`, icon: <FaInstagram /> })
+
   const requests = {
     requestActors: `https://api.themoviedb.org/3/${media}/${id}/credits?api_key=${key}&language=es-ES`,
     requestSimilars: `https://api.themoviedb.org/3/${media}/${id}/similar?api_key=${key}&language=es-ES&page=1`,
@@ -231,7 +245,7 @@ const Details = ({ type = 'movie' }) => {
             <img
               src={`https://image.tmdb.org/t/p/original${data.poster_path}`}
               alt={title}
-              className='w-36 md:w-64 rounded-lg shadow-2xl self-start'
+              className='w-36 md:w-80 rounded-lg shadow-2xl self-start'
               onError={imageOnErrorHandler}
             />
 
@@ -308,6 +322,23 @@ const Details = ({ type = 'movie' }) => {
 
               {data.status && (
                 <p className='text-sm text-gray-400 mt-3'>Estado: {data.status}</p>
+              )}
+
+              {externalLinks.length > 0 && (
+                <div className='flex flex-wrap items-center gap-2 mt-4'>
+                  {externalLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.url}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='flex items-center gap-2 bg-white/10 hover:bg-white/20 rounded-full px-3 py-1.5 text-sm text-gray-200 transition'
+                    >
+                      {link.icon}
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
+                </div>
               )}
             </div>
           </div>
