@@ -3,6 +3,7 @@ import { AiOutlineClose } from 'react-icons/ai'
 import { MdMovie, MdTv, MdPeople } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { updateDoc, doc, onSnapshot } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
@@ -10,6 +11,7 @@ import Slider from './Slider'
 
 const SavedShows = () => {
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const [shows, setShows] = useState([])
 
   const movieRef = doc(db, 'users', `${user?.email}`)
@@ -71,13 +73,13 @@ const SavedShows = () => {
   const actors = shows.filter((item) => item.type === 'person')
 
   if (!shows.length) {
-    return <p className='text-gray-400 px-4 md:px-12 py-6'>Todavía no tienes favoritos</p>
+    return <p className='text-gray-400 px-4 md:px-12 py-6'>{t('empty.noFavorites')}</p>
   }
 
   return (
     <>
       {movies.length > 0 && (
-        <Slider title='Películas favoritas' icon={<MdMovie className='text-red-600' />}>
+        <Slider title={t('sec.favoriteMovies')} icon={<MdMovie className='text-red-600' />}>
           {movies.map((item) => (
             <div key={`${item.type}-${item.id}`} role='listitem' className='shrink-0'>
               {renderItem(item)}
@@ -86,7 +88,7 @@ const SavedShows = () => {
         </Slider>
       )}
       {series.length > 0 && (
-        <Slider title='Series favoritas' icon={<MdTv className='text-red-600' />}>
+        <Slider title={t('sec.favoriteSeries')} icon={<MdTv className='text-red-600' />}>
           {series.map((item) => (
             <div key={`${item.type}-${item.id}`} role='listitem' className='shrink-0'>
               {renderItem(item)}
@@ -95,7 +97,7 @@ const SavedShows = () => {
         </Slider>
       )}
       {actors.length > 0 && (
-        <Slider title='Actores favoritos' icon={<MdPeople className='text-red-600' />}>
+        <Slider title={t('sec.favoriteActors')} icon={<MdPeople className='text-red-600' />}>
           {actors.map((item) => (
             <div key={`${item.type}-${item.id}`} role='listitem' className='shrink-0'>
               {renderItem(item)}

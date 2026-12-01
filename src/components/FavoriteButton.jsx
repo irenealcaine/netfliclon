@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { FaHeart, FaRegHeart } from 'react-icons/fa'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { arrayUnion, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 
 const FavoriteButton = ({ item, type = 'movie' }) => {
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const [saved, setSaved] = useState([])
 
   const movieRef = doc(db, 'users', `${user?.email}`)
@@ -23,7 +25,7 @@ const FavoriteButton = ({ item, type = 'movie' }) => {
 
   const toggleFavorite = async () => {
     if (!user?.email) {
-      alert('Inicia sesión para marcar como favorita')
+      alert(t('alert.loginToFavorite'))
       return
     }
     try {
@@ -49,7 +51,7 @@ const FavoriteButton = ({ item, type = 'movie' }) => {
     <button
       onClick={toggleFavorite}
       className='border border-gray-400 rounded-full p-2 cursor-pointer'
-      title={isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}
+      title={isFavorite ? t('btn.removeFavorite') : t('btn.addFavorite')}
     >
       {isFavorite
         ? <FaHeart className='text-red-600' />

@@ -1,9 +1,11 @@
 import React, { useRef } from 'react'
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
 
 const Slider = ({ title, icon, seeAllLink, children }) => {
   const sliderRef = useRef(null)
+  const { t } = useLanguage()
 
   const slide = (direction) => {
     const el = sliderRef.current
@@ -31,7 +33,7 @@ const Slider = ({ title, icon, seeAllLink, children }) => {
         </h2>
         {seeAllLink && (
           <Link to={seeAllLink} className='text-sm text-gray-400 hover:text-white whitespace-nowrap ml-4'>
-            Ver todo
+            {t('btn.seeAll')}
           </Link>
         )}
       </div>

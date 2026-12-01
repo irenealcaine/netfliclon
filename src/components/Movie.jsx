@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { FaHeart, FaRegHeart } from 'react-icons/fa'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { arrayUnion, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
@@ -15,6 +16,7 @@ const Movie = ({ item, type = 'movie' }) => {
 
   const [saved, setSaved] = useState([])
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const itemType = item?.media_type || type
 
   const movieRef = doc(db, 'users', `${user?.email}`)
@@ -34,7 +36,7 @@ const Movie = ({ item, type = 'movie' }) => {
     e.preventDefault()
     e.stopPropagation()
     if (!user?.email) {
-      alert('Inicia sesión para marcar una película como favorita')
+      alert(t('alert.loginToFavorite'))
       return
     }
     try {

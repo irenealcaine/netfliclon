@@ -8,41 +8,41 @@ import { useLanguage } from '../context/LanguageContext'
 
 const Home = () => {
   const [searchParams, setSearchParams] = useSearchParams()
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const requests = getRequests(language)
   const tab = searchParams.get('tab') === 'series' ? 'series' : 'movies'
 
   const movieRows = [
-    { id: 'upcoming', title: 'Novedades', url: requests.requestUpcoming },
-    { id: 'nowplaying', title: 'En cartelera', url: requests.requestNowPlaying },
-    { id: 'popular', title: 'Populares', url: requests.requestPopular },
-    { id: 'trending', title: 'Tendencias', url: requests.requestTrending },
-    { id: 'top', title: 'Mejor valoradas', url: requests.requestTopRated },
-    { id: 'action', title: 'Acción', url: requests.requestAction, genre: true },
-    { id: 'comedy', title: 'Comedia', url: requests.requestComedy, genre: true },
-    { id: 'horror', title: 'Terror', url: requests.requestHorror, genre: true },
-    { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSciFi, genre: true },
-    { id: 'animation', title: 'Animación', url: requests.requestAnimation, genre: true },
-    { id: 'romance', title: 'Romance', url: requests.requestRomance, genre: true },
-    { id: 'crime', title: 'Crimen y suspenso', url: requests.requestCrime, genre: true },
-    { id: 'voted', title: 'Las más votadas', url: requests.requestMostVoted },
+    { id: 'upcoming', title: t('row.newReleases'), url: requests.requestUpcoming },
+    { id: 'nowplaying', title: t('row.nowPlaying'), url: requests.requestNowPlaying },
+    { id: 'popular', title: t('row.popular'), url: requests.requestPopular },
+    { id: 'trending', title: t('row.trending'), url: requests.requestTrending },
+    { id: 'top', title: t('row.topRated'), url: requests.requestTopRated },
+    { id: 'action', title: t('genre.action'), url: requests.requestAction, genre: true },
+    { id: 'comedy', title: t('genre.comedy'), url: requests.requestComedy, genre: true },
+    { id: 'horror', title: t('genre.horror'), url: requests.requestHorror, genre: true },
+    { id: 'scifi', title: t('genre.scifi'), url: requests.requestSciFi, genre: true },
+    { id: 'animation', title: t('genre.animation'), url: requests.requestAnimation, genre: true },
+    { id: 'romance', title: t('genre.romance'), url: requests.requestRomance, genre: true },
+    { id: 'crime', title: t('genre.crimeThriller'), url: requests.requestCrime, genre: true },
+    { id: 'voted', title: t('row.mostVoted'), url: requests.requestMostVoted },
   ]
 
   const seriesRows = [
-    { id: 'ontheair', title: 'Novedades', url: requests.requestSeriesOnTheAir },
-    { id: 'airingtoday', title: 'En emisión hoy', url: requests.requestSeriesAiringToday },
-    { id: 'popular', title: 'Populares', url: requests.requestSeriesPopular },
-    { id: 'trending', title: 'Tendencias', url: requests.requestSeriesTrending },
-    { id: 'trendingday', title: 'Tendencias del día', url: requests.requestSeriesTrendingDay },
-    { id: 'top', title: 'Mejor valoradas', url: requests.requestSeriesTopRated },
-    { id: 'action', title: 'Acción', url: requests.requestSeriesAction, genre: true },
-    { id: 'comedy', title: 'Comedia', url: requests.requestSeriesComedy, genre: true },
-    { id: 'drama', title: 'Drama', url: requests.requestSeriesDrama, genre: true },
-    { id: 'mystery', title: 'Misterio', url: requests.requestSeriesMystery, genre: true },
-    { id: 'scifi', title: 'Ciencia ficción', url: requests.requestSeriesSciFi, genre: true },
-    { id: 'animation', title: 'Animación', url: requests.requestSeriesAnimation, genre: true },
-    { id: 'crime', title: 'Crimen', url: requests.requestSeriesCrime, genre: true },
-    { id: 'voted', title: 'Las más votadas', url: requests.requestSeriesMostVoted },
+    { id: 'ontheair', title: t('row.newReleases'), url: requests.requestSeriesOnTheAir },
+    { id: 'airingtoday', title: t('row.airingToday'), url: requests.requestSeriesAiringToday },
+    { id: 'popular', title: t('row.popular'), url: requests.requestSeriesPopular },
+    { id: 'trending', title: t('row.trending'), url: requests.requestSeriesTrending },
+    { id: 'trendingday', title: t('row.trendingToday'), url: requests.requestSeriesTrendingDay },
+    { id: 'top', title: t('row.topRated'), url: requests.requestSeriesTopRated },
+    { id: 'action', title: t('genre.action'), url: requests.requestSeriesAction, genre: true },
+    { id: 'comedy', title: t('genre.comedy'), url: requests.requestSeriesComedy, genre: true },
+    { id: 'drama', title: t('genre.drama'), url: requests.requestSeriesDrama, genre: true },
+    { id: 'mystery', title: t('genre.mystery'), url: requests.requestSeriesMystery, genre: true },
+    { id: 'scifi', title: t('genre.scifi'), url: requests.requestSeriesSciFi, genre: true },
+    { id: 'animation', title: t('genre.animation'), url: requests.requestSeriesAnimation, genre: true },
+    { id: 'crime', title: t('genre.crime'), url: requests.requestSeriesCrime, genre: true },
+    { id: 'voted', title: t('row.mostVoted'), url: requests.requestSeriesMostVoted },
   ]
 
   const rows = tab === 'series' ? seriesRows : movieRows
@@ -72,13 +72,13 @@ const Home = () => {
           onClick={() => changeTab('movies')}
           className={`text-lg font-bold cursor-pointer ${tab === 'movies' ? 'text-white border-b-2 border-red-600' : 'text-gray-400 hover:text-white'}`}
         >
-          Películas
+          {t('tab.movies')}
         </button>
         <button
           onClick={() => changeTab('series')}
           className={`text-lg font-bold cursor-pointer ${tab === 'series' ? 'text-white border-b-2 border-red-600' : 'text-gray-400 hover:text-white'}`}
         >
-          Series
+          {t('tab.series')}
         </button>
       </div>
 
@@ -95,7 +95,7 @@ const Home = () => {
       </div>
 
       <div className='mt-4'>
-        <Row id='trending-all' title='Tendencias generales' fetchURL={requests.requestTrendingAll} />
+        <Row id='trending-all' title={t('row.trendingGeneral')} fetchURL={requests.requestTrendingAll} />
       </div>
 
       <div className='mt-4'>

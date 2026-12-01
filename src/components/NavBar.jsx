@@ -8,7 +8,7 @@ import { MdSearch } from 'react-icons/md'
 
 const NavBar = () => {
   const { user, logOut } = UserAuth()
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, t } = useLanguage()
   const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState('')
   const [open, setOpen] = useState(false)
@@ -35,7 +35,7 @@ const NavBar = () => {
       <MdSearch className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
       <input
         className='w-full bg-black/40 border border-white/20 focus:border-red-600 rounded-full text-white pl-9 pr-3 py-1.5 focus:outline-none focus:bg-black/60 placeholder-gray-400 transition'
-        placeholder='Buscar'
+        placeholder={t('nav.search')}
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         onKeyDown={handleSearch}
@@ -61,17 +61,17 @@ const NavBar = () => {
   const authButtons = user?.email ? (
     <>
       <Link to='/account' onClick={() => setOpen(false)}>
-        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>Cuenta</button>
+        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>{t('nav.account')}</button>
       </Link>
-      <button onClick={handleLogout} className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>Cerrar sesión</button>
+      <button onClick={handleLogout} className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>{t('nav.logout')}</button>
     </>
   ) : (
     <>
       <Link to='/login' onClick={() => setOpen(false)}>
-        <button className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>Iniciar sesión</button>
+        <button className='text-white/80 hover:text-white transition w-full md:w-auto text-left'>{t('nav.login')}</button>
       </Link>
       <Link to='/signup' onClick={() => setOpen(false)}>
-        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>Registrarse</button>
+        <button className='bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-full transition w-full md:w-auto'>{t('nav.signup')}</button>
       </Link>
     </>
   )
@@ -83,7 +83,7 @@ const NavBar = () => {
           <Link to='/'>
             <h1 className='text-red-600 text-2xl md:text-3xl font-black uppercase tracking-tight cursor-pointer drop-shadow'>Netfliclon</h1>
           </Link>
-          <Link to='/explore' className='hidden md:block text-white/80 hover:text-white text-sm font-semibold transition'>Explorar</Link>
+          <Link to='/explore' className='hidden md:block text-white/80 hover:text-white text-sm font-semibold transition'>{t('nav.explore')}</Link>
         </div>
 
         <div className='hidden md:flex items-center gap-4 flex-1 justify-end'>
@@ -102,7 +102,7 @@ const NavBar = () => {
       {open && (
         <div className='md:hidden px-4 pb-4'>
           <div className='flex flex-col gap-4 bg-black/95 rounded-xl p-4 border border-white/10 shadow-xl'>
-            <Link to='/explore' onClick={() => setOpen(false)} className='text-white font-semibold'>Explorar</Link>
+            <Link to='/explore' onClick={() => setOpen(false)} className='text-white font-semibold'>{t('nav.explore')}</Link>
             {languageSelect}
             {searchInput}
             <div className='flex flex-col gap-3'>

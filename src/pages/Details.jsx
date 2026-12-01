@@ -63,7 +63,7 @@ const Details = ({ type = 'movie' }) => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
 
   useEffect(() => {
     let active = true

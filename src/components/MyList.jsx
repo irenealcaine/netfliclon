@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MdWatchLater } from 'react-icons/md'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { doc, onSnapshot } from 'firebase/firestore'
 import Slider from './Slider'
@@ -9,6 +10,7 @@ import placeholder from '../images/placeholder.jpg'
 
 const MyList = () => {
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const [items, setItems] = useState([])
 
   useEffect(() => {
@@ -26,7 +28,7 @@ const MyList = () => {
 
   return (
     <div className='pt-4'>
-      <Slider title='Ver más tarde' icon={<MdWatchLater className='text-red-600' />}>
+      <Slider title={t('btn.watchLater')} icon={<MdWatchLater className='text-red-600' />}>
         {items.map((item) => (
           <Link key={`${item.type}-${item.id}`} to={getLink(item)} className='shrink-0'>
             <div className='w-[160px] sm:w-[200px] md:w-[240px] lg:w-[280px] cursor-pointer relative p-2'>

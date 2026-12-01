@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { arrayUnion, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 
 const WatchLaterButton = ({ item, type = 'movie' }) => {
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const [list, setList] = useState([])
 
   const userRef = doc(db, 'users', `${user?.email}`)
@@ -22,7 +24,7 @@ const WatchLaterButton = ({ item, type = 'movie' }) => {
 
   const toggle = async () => {
     if (!user?.email) {
-      alert('Inicia sesión para añadir a ver más tarde')
+      alert(t('alert.loginToWatchLater'))
       return
     }
     try {
@@ -49,7 +51,7 @@ const WatchLaterButton = ({ item, type = 'movie' }) => {
       onClick={toggle}
       className={`border py-2 px-5 rounded mr-4 cursor-pointer ${isInList ? 'text-red-600 border-red-600' : 'text-white border-gray-300'}`}
     >
-      {isInList ? 'Quitar de ver más tarde' : 'Ver más tarde'}
+      {isInList ? t('btn.inWatchLater') : t('btn.watchLater')}
     </button>
   )
 }

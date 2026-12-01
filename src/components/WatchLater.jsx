@@ -3,6 +3,7 @@ import { AiOutlineClose } from 'react-icons/ai'
 import { MdWatchLater } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { db } from '../firebase'
 import { updateDoc, doc, onSnapshot } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
@@ -10,6 +11,7 @@ import Slider from './Slider'
 
 const WatchLater = () => {
   const { user } = UserAuth()
+  const { t } = useLanguage()
   const [items, setItems] = useState([])
 
   const userRef = doc(db, 'users', `${user?.email}`)
@@ -43,15 +45,15 @@ const WatchLater = () => {
     return (
       <>
         <h2 className='text-white font-bold text-lg md:text-2xl px-4 md:px-12 flex items-center gap-2'>
-          <MdWatchLater className='text-red-600' /> Ver más tarde
+          <MdWatchLater className='text-red-600' /> {t('btn.watchLater')}
         </h2>
-        <p className='text-gray-400 px-4 md:px-12'>Todavía no has añadido nada a ver más tarde</p>
+        <p className='text-gray-400 px-4 md:px-12'>{t('empty.noWatchLater')}</p>
       </>
     )
   }
 
   return (
-    <Slider title='Ver más tarde' icon={<MdWatchLater className='text-red-600' />}>
+    <Slider title={t('btn.watchLater')} icon={<MdWatchLater className='text-red-600' />}>
       {items.map((item) => (
         <div key={`${item.type}-${item.id}`} role='listitem' className='shrink-0'>
           <Link to={getLink(item)}>

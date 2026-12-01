@@ -22,7 +22,7 @@ const Main = ({ type = 'movie' }) => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const fetchURL = type === 'movie' ? getRequests(language).requestPopular : getRequests(language).requestSeriesPopular
 
   useEffect(() => {
@@ -156,12 +156,12 @@ const Main = ({ type = 'movie' }) => {
         <div className='flex items-center gap-3 flex-wrap'>
           <Link to={trailerKey ? `/details/video?key=${trailerKey}` : '/details/video'}>
             <button className='flex items-center gap-2 bg-white text-black font-bold px-6 py-2 rounded hover:bg-white/80 transition'>
-              <FaPlay size={16} /> Reproducir
+              <FaPlay size={16} /> {t('hero.play')}
             </button>
           </Link>
           <Link to={detailLink}>
             <button className='flex items-center gap-2 bg-gray-500/60 text-white font-bold px-6 py-2 rounded hover:bg-gray-500/40 transition'>
-              <AiOutlineInfoCircle size={20} /> Más información
+              <AiOutlineInfoCircle size={20} /> {t('hero.moreInfo')}
             </button>
           </Link>
           <WatchLaterButton item={movie} type={type} />
