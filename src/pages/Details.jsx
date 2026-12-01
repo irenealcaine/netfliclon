@@ -47,6 +47,10 @@ const Details = ({ type = 'movie' }) => {
   const [images, setImages] = useState([])
   const [videos, setVideos] = useState([])
   const [reviews, setReviews] = useState([])
+  const [providers, setProviders] = useState([])
+  const [selectedSeason, setSelectedSeason] = useState(1)
+  const [episodes, setEpisodes] = useState([])
+  const [loadingEpisodes, setLoadingEpisodes] = useState(false)
   const [expandedReview, setExpandedReview] = useState(null)
   const [langFilter, setLangFilter] = useState('')
   const [ratingFilter, setRatingFilter] = useState(0)
@@ -66,6 +70,9 @@ const Details = ({ type = 'movie' }) => {
     setImages([])
     setVideos([])
     setReviews([])
+    setProviders([])
+    setSelectedSeason(1)
+    setEpisodes([])
     setExpandedReview(null)
     setLangFilter('')
     setRatingFilter(0)
@@ -74,6 +81,10 @@ const Details = ({ type = 'movie' }) => {
       .then((res) => {
         if (!active) return
         setData(res.data)
+        if (media === 'tv') {
+          const firstSeason = (res.data.seasons || []).find((s) => s.season_number > 0)
+          setSelectedSeason(firstSeason ? firstSeason.season_number : 1)
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' })
       })
       .catch(() => {
@@ -100,6 +111,13 @@ const Details = ({ type = 'movie' }) => {
         if (active) setReviews(res.data.results || [])
       })
       .catch(() => {})
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}/watch/providers?api_key=${key}`)
+      .then((res) => {
+        if (!active) return
+        const es = res.data.results?.ES
+        setProviders(es?.flatrate || [])
+      })
+      .catch(() => {})
     return () => { active = false }
   }, [id, media, key])
 
@@ -119,6 +137,23 @@ const Details = ({ type = 'movie' }) => {
       })
     return () => { active = false }
   }, [data?.belongs_to_collection?.id, key])
+
+  useEffect(() => {
+    if (media !== 'tv' || !selectedSeason || !data) return
+    let active = true
+    setLoadingEpisodes(true)
+    axios.get(`https://api.themoviedb.org/3/tv/${id}/season/${selectedSeason}?api_key=${key}&language=es-ES`)
+      .then((res) => {
+        if (active) setEpisodes(res.data.episodes || [])
+      })
+      .catch(() => {
+        if (active) setEpisodes([])
+      })
+      .finally(() => {
+        if (active) setLoadingEpisodes(false)
+      })
+    return () => { active = false }
+  }, [id, selectedSeason, media, key, data])
 
   const imageOnErrorHandler = (event) => {
     event.currentTarget.src = placeholder
@@ -250,6 +285,27 @@ const Details = ({ type = 'movie' }) => {
                 )}
               </div>
 
+              {providers.length > 0 && (
+                <div className='mt-4'>
+                  <p className='text-sm text-gray-400 font-bold mb-2'>Dónde ver</p>
+                  <div className='flex flex-wrap gap-2'>
+                    {providers.map((provider) => (
+                      <div key={provider.provider_id} className='flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5'>
+                        {provider.logo_path && (
+                          <img
+                            src={`https://image.tmdb.org/t/p/w92${provider.logo_path}`}
+                            alt={provider.provider_name}
+                            className='h-6 w-6 rounded-full object-cover'
+                            onError={(e) => { e.currentTarget.style.display = 'none' }}
+                          />
+                        )}
+                        <span className='text-sm text-gray-200'>{provider.provider_name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {data.status && (
                 <p className='text-sm text-gray-400 mt-3'>Estado: {data.status}</p>
               )}
@@ -267,6 +323,63 @@ const Details = ({ type = 'movie' }) => {
               ))}
             </Slider>
           </div>
+        )}
+
+        {type === 'tv' && data.seasons?.filter((s) => s.season_number > 0).length > 0 && (
+          <section className='px-4 md:px-12 mt-8 mb-6'>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Temporadas</h2>
+
+            <div className='flex gap-2 overflow-x-auto scrollbar-hide mb-4'>
+              {data.seasons.filter((s) => s.season_number > 0).map((season) => (
+                <button
+                  key={season.id}
+                  onClick={() => setSelectedSeason(season.season_number)}
+                  className={`shrink-0 px-4 py-2 rounded-full font-semibold transition cursor-pointer ${selectedSeason === season.season_number ? 'bg-red-600 text-white' : 'bg-white/10 text-gray-300 hover:bg-white/20'}`}
+                >
+                  {season.name}
+                </button>
+              ))}
+            </div>
+
+            {loadingEpisodes ? (
+              <div className='space-y-3'>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div key={i} className='h-24 bg-gray-800/70 animate-pulse rounded-lg' />
+                ))}
+              </div>
+            ) : (
+              <div className='space-y-4'>
+                {episodes.map((episode) => (
+                  <div key={episode.id} className='flex gap-4 bg-white/5 border border-white/10 rounded-lg p-4'>
+                    {episode.still_path && (
+                      <img
+                        src={`https://image.tmdb.org/t/p/w300${episode.still_path}`}
+                        alt={episode.name}
+                        loading='lazy'
+                        className='w-32 md:w-48 h-auto rounded-lg object-cover self-start'
+                        onError={imageOnErrorHandler}
+                      />
+                    )}
+                    <div className='flex-1'>
+                      <div className='flex items-center gap-2'>
+                        <span className='text-gray-400 text-sm font-bold'>E{episode.episode_number}</span>
+                        <h3 className='font-bold text-base md:text-lg'>{episode.name}</h3>
+                      </div>
+                      {episode.overview && (
+                        <p className='text-gray-300 text-sm mt-2 leading-relaxed'>{episode.overview}</p>
+                      )}
+                      <p className='text-gray-400 text-xs mt-2'>
+                        {episode.air_date
+                          ? new Date(episode.air_date + 'T00:00:00').toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })
+                          : ''}
+                        {episode.runtime ? ` · ${episode.runtime} min` : ''}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         )}
 
         <div className='mt-8'>
