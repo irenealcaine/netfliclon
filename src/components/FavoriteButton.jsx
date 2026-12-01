@@ -48,7 +48,7 @@ const FavoriteButton = ({ item, type = 'movie' }) => {
   return (
     <button
       onClick={toggleFavorite}
-      className='border border-gray-400 rounded-full p-2 mt-4 md:mt-0 cursor-pointer'
+      className='border border-gray-400 rounded-full p-2 cursor-pointer'
       title={isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}
     >
       {isFavorite
