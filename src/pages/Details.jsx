@@ -42,10 +42,12 @@ const Details = ({ type = 'movie' }) => {
   const { id } = useParams()
   const [data, setData] = useState(null)
   const [images, setImages] = useState([])
+  const [videos, setVideos] = useState([])
   const [reviews, setReviews] = useState([])
   const [expandedReview, setExpandedReview] = useState(null)
   const [langFilter, setLangFilter] = useState('')
   const [ratingFilter, setRatingFilter] = useState(0)
+  const [showAllVideos, setShowAllVideos] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
@@ -58,10 +60,12 @@ const Details = ({ type = 'movie' }) => {
     setError(false)
     setData(null)
     setImages([])
+    setVideos([])
     setReviews([])
     setExpandedReview(null)
     setLangFilter('')
     setRatingFilter(0)
+    setShowAllVideos(false)
     axios.get(`https://api.themoviedb.org/3/${media}/${id}?api_key=${key}&language=es-ES`)
       .then((res) => {
         if (!active) return
@@ -80,6 +84,11 @@ const Details = ({ type = 'movie' }) => {
         const backdrops = res.data.backdrops || []
         const posters = res.data.posters || []
         setImages([...backdrops, ...posters])
+      })
+      .catch(() => {})
+    axios.get(`https://api.themoviedb.org/3/${media}/${id}/videos?api_key=${key}`)
+      .then((res) => {
+        if (active) setVideos((res.data.results || []).filter((v) => v.site === 'YouTube'))
       })
       .catch(() => {})
     axios.get(`https://api.themoviedb.org/3/${media}/${id}/reviews?api_key=${key}`)
@@ -136,6 +145,9 @@ const Details = ({ type = 'movie' }) => {
     if (ratingFilter && (!review.author_details?.rating || review.author_details.rating < ratingFilter)) return false
     return true
   })
+
+  const visibleVideos = showAllVideos ? videos : videos.slice(0, 2)
+  const hasMoreVideos = videos.length > 2
 
   const requests = {
     requestActors: `https://api.themoviedb.org/3/${media}/${id}/credits?api_key=${key}&language=es-ES`,
@@ -226,6 +238,43 @@ const Details = ({ type = 'movie' }) => {
 
         <div className='mt-8'>
           <ImageGallery title='Galería' images={images} />
+
+          {videos.length > 0 && (
+            <section className='px-4 md:px-12 mt-8'>
+              <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Vídeos</h2>
+              <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+                {visibleVideos.map((video) => (
+                  <Link key={video.id} to={`/details/video?key=${video.key}`} className='group'>
+                    <div className='relative overflow-hidden rounded-lg'>
+                      <img
+                        src={`https://img.youtube.com/vi/${video.key}/hqdefault.jpg`}
+                        alt={video.name}
+                        loading='lazy'
+                        decoding='async'
+                        className='w-full h-auto block group-hover:scale-105 transition'
+                      />
+                      <div className='absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition'>
+                        <div className='w-12 h-12 rounded-full bg-black/70 flex items-center justify-center group-hover:bg-red-600 transition'>
+                          <FaPlay className='text-white' size={20} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className='text-sm font-bold mt-2 truncate'>{video.name}</p>
+                    <p className='text-xs text-gray-400'>{video.type}</p>
+                  </Link>
+                ))}
+              </div>
+              {hasMoreVideos && !showAllVideos && (
+                <button
+                  onClick={() => setShowAllVideos(true)}
+                  className='mt-4 text-sm text-gray-400 hover:text-white transition cursor-pointer'
+                >
+                  Ver todos los vídeos ({videos.length})
+                </button>
+              )}
+            </section>
+          )}
+
           <RowActors title='Actores' fetchURL={requests.requestActors} />
           <RowSimilars title={type === 'tv' ? 'Series similares' : 'Películas similares'} type={type} fetchURL={requests.requestSimilars} />
         </div>
