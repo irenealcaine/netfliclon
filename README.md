@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# Netfliclon
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Netflix-style streaming interface built with React, powered by [The Movie Database (TMDB)](https://www.themoviedb.org/) API and Firebase.
+
+## Features
+
+- **Home** with a rotating hero carousel (6 featured titles) and category/genre rows with lazy loading.
+- **Movies / TV Shows** tabs with rows: new releases, now playing, popular, trending, top rated, genres and more.
+- **Search** across movies, series and people (case- and accent-insensitive).
+- **Explore** page with filters: genre, year, minimum rating and sorting.
+- **Detail pages** (movies and series) with:
+  - Overview, genres, runtime, rating, status and external links (IMDb, Twitter, Facebook, Instagram).
+  - Cast and similar titles.
+  - Trailers, teasers and clips (video gallery).
+  - Image gallery with a fullscreen lightbox.
+  - User reviews (with language and rating filters).
+  - Where to watch (streaming providers, Spain).
+  - Collections/sagas ("Part of the saga…").
+  - Seasons and episodes guide (TV shows only).
+- **Person pages** with biography, "known for", filmography and photo gallery.
+- **Authentication** (email/password) via Firebase.
+- **Favorites** and **Watch Later** lists, persisted in Firestore.
+- **Multi-language support** (Spanish, English, French, German, Italian and Portuguese).
+
+## Tech Stack
+
+- [React](https://reactjs.org/) 18 (Create React App)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Firebase](https://firebase.google.com/) (Auth + Firestore)
+- [react-router-dom](https://reactrouter.com/)
+- [axios](https://axios-http.com/)
+- [react-icons](https://react-icons.github.io/react-icons/)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- A [TMDB API key](https://www.themoviedb.org/settings/api)
+- A [Firebase](https://console.firebase.google.com/) project with Email/Password auth and Firestore enabled
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment variables
+
+Create a `.env` file in the project root:
+
+```
+REACT_APP_API_KEY=your_tmdb_api_key_here
+REACT_APP_FIREBASE_API_KEY=your_firebase_api_key_here
+REACT_APP_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+REACT_APP_FIREBASE_PROJECT_ID=your_project_id
+REACT_APP_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+REACT_APP_MESSAGING_SENDER=your_messaging_sender_id
+REACT_APP_FIREBASE_APP_ID=your_firebase_app_id
+```
+
+> The `.env` file is ignored by git.
+
+### Run the app
+
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Script | Description |
+| --- | --- |
+| `npm start` | Runs the app in development mode. |
+| `npm run build` | Builds the app for production to the `build` folder. |
+| `npm test` | Launches the test runner. |
+| `npm run eject` | Ejects the Create React App configuration (one-way operation). |
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+src/
+├── components/   # Reusable UI components (Slider, DataRow, cards, buttons…)
+├── context/      # Auth and Language contexts
+├── pages/        # Route pages (Home, Details, Search, Explore, Account…)
+├── images/       # Static assets and placeholders
+├── App.js        # App root and routing
+├── Requests.js   # TMDB endpoint builders
+├── firebase.js   # Firebase initialization
+├── translations.js # UI strings for each language
+└── index.js      # Entry point
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## License
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project uses the TMDB API but is not endorsed or certified by TMDB.
