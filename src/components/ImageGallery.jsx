@@ -20,7 +20,7 @@ const ImageGallery = ({ title = '', images = [] }) => {
   }
 
   return (
-    <section className='px-4 md:px-12 mt-8'>
+    <section className='px-4 md:px-12 mt-8 mb-6'>
       <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>{title}</h2>
 
       <div className='grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2'>

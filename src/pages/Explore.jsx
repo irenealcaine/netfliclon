@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MdSearchOff } from 'react-icons/md'
+import { MdSearchOff, MdKeyboardArrowDown } from 'react-icons/md'
 import Movie from '../components/Movie'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -109,7 +109,7 @@ const Explore = () => {
       .finally(() => setLoadingMore(false))
   }
 
-  const selectClass = 'bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
+  const selectClass = 'appearance-none bg-gray-800/80 border border-gray-700 rounded pl-3 pr-8 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
 
   return (
     <div className='min-h-screen text-white pt-24'>
@@ -135,31 +135,43 @@ const Explore = () => {
         </div>
 
         <div className='flex flex-wrap gap-3'>
-          <select value={genreId} onChange={(e) => setGenreId(e.target.value)} className={selectClass}>
-            <option value=''>{t('filter.allGenres')}</option>
-            {genres.map((g) => (
-              <option key={g.id} value={g.id}>{g.name}</option>
-            ))}
-          </select>
+          <div className='relative'>
+            <select value={genreId} onChange={(e) => setGenreId(e.target.value)} className={selectClass}>
+              <option value=''>{t('filter.allGenres')}</option>
+              {genres.map((g) => (
+                <option key={g.id} value={g.id}>{g.name}</option>
+              ))}
+            </select>
+            <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+          </div>
 
-          <select value={year} onChange={(e) => setYear(e.target.value)} className={selectClass}>
-            <option value=''>{t('filter.allYears')}</option>
-            {YEARS.map((y) => (
-              <option key={y} value={y}>{y}</option>
-            ))}
-          </select>
+          <div className='relative'>
+            <select value={year} onChange={(e) => setYear(e.target.value)} className={selectClass}>
+              <option value=''>{t('filter.allYears')}</option>
+              {YEARS.map((y) => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </select>
+            <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+          </div>
 
-          <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className={selectClass}>
-            {ratingOptions.map((r) => (
-              <option key={r.value} value={r.value}>{r.label}</option>
-            ))}
-          </select>
+          <div className='relative'>
+            <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className={selectClass}>
+              {ratingOptions.map((r) => (
+                <option key={r.value} value={r.value}>{r.label}</option>
+              ))}
+            </select>
+            <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+          </div>
 
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
-            {sortOptions.map((s) => (
-              <option key={s.value} value={s.value}>{s.label}</option>
-            ))}
-          </select>
+          <div className='relative'>
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
+              {sortOptions.map((s) => (
+                <option key={s.value} value={s.value}>{s.label}</option>
+              ))}
+            </select>
+            <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+          </div>
         </div>
 
         {!loading && (

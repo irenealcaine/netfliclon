@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { UserAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai'
-import { MdSearch } from 'react-icons/md'
+import { MdSearch, MdKeyboardArrowDown } from 'react-icons/md'
 
 
 const NavBar = () => {
@@ -44,18 +44,21 @@ const NavBar = () => {
   )
 
   const languageSelect = (
-    <select
-      value={language}
-      onChange={(e) => setLanguage(e.target.value)}
-      className='bg-black/40 border border-white/20 rounded-full text-white px-3 py-1.5 text-sm focus:outline-none focus:border-red-600 cursor-pointer'
-    >
-      <option value='es-ES'>Español</option>
-      <option value='en-US'>English</option>
-      <option value='fr-FR'>Français</option>
-      <option value='de-DE'>Deutsch</option>
-      <option value='it-IT'>Italiano</option>
-      <option value='pt-BR'>Português</option>
-    </select>
+    <div className='relative'>
+      <select
+        value={language}
+        onChange={(e) => setLanguage(e.target.value)}
+        className='appearance-none bg-black/40 border border-white/20 rounded-full text-white pl-3 pr-8 py-1.5 text-sm focus:outline-none focus:border-red-600 cursor-pointer'
+      >
+        <option value='es-ES'>Español</option>
+        <option value='en-US'>English</option>
+        <option value='fr-FR'>Français</option>
+        <option value='de-DE'>Deutsch</option>
+        <option value='it-IT'>Italiano</option>
+        <option value='pt-BR'>Português</option>
+      </select>
+      <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+    </div>
   )
 
   const authButtons = user?.email ? (

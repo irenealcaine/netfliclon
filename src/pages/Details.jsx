@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { MdCalendarToday, MdSchedule, MdStar, MdLanguage } from 'react-icons/md'
+import { MdCalendarToday, MdSchedule, MdStar, MdLanguage, MdKeyboardArrowDown } from 'react-icons/md'
 import { FaPlay, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa'
 import { SiImdb } from 'react-icons/si'
 import RowActors from '../components/RowActors'
@@ -463,29 +463,35 @@ const Details = ({ type = 'movie' }) => {
             <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>{t('sec.reviews')}</h2>
 
             <div className='flex flex-wrap gap-3 mb-4'>
-              <select
-                value={langFilter}
-                onChange={(e) => setLangFilter(e.target.value)}
-                className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
-              >
-                <option value=''>{t('misc.allLanguages')}</option>
-                {availableLangs.map((l) => (
-                  <option key={l.code} value={l.code}>{l.name}</option>
-                ))}
-              </select>
+              <div className='relative'>
+                <select
+                  value={langFilter}
+                  onChange={(e) => setLangFilter(e.target.value)}
+                  className='appearance-none bg-gray-800/80 border border-gray-700 rounded pl-3 pr-8 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
+                >
+                  <option value=''>{t('misc.allLanguages')}</option>
+                  {availableLangs.map((l) => (
+                    <option key={l.code} value={l.code}>{l.name}</option>
+                  ))}
+                </select>
+                <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+              </div>
 
-              <select
-                value={ratingFilter}
-                onChange={(e) => setRatingFilter(Number(e.target.value))}
-                className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
-              >
-                <option value={0}>{t('misc.allRatings')}</option>
-                <option value={5}>5 {t('misc.orMore')}</option>
-                <option value={6}>6 {t('misc.orMore')}</option>
-                <option value={7}>7 {t('misc.orMore')}</option>
-                <option value={8}>8 {t('misc.orMore')}</option>
-                <option value={9}>9 {t('misc.orMore')}</option>
-              </select>
+              <div className='relative'>
+                <select
+                  value={ratingFilter}
+                  onChange={(e) => setRatingFilter(Number(e.target.value))}
+                  className='appearance-none bg-gray-800/80 border border-gray-700 rounded pl-3 pr-8 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
+                >
+                  <option value={0}>{t('misc.allRatings')}</option>
+                  <option value={5}>5 {t('misc.orMore')}</option>
+                  <option value={6}>6 {t('misc.orMore')}</option>
+                  <option value={7}>7 {t('misc.orMore')}</option>
+                  <option value={8}>8 {t('misc.orMore')}</option>
+                  <option value={9}>9 {t('misc.orMore')}</option>
+                </select>
+                <MdKeyboardArrowDown className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none' />
+              </div>
             </div>
 
             {filteredReviews.length === 0 ? (
