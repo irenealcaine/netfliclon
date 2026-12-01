@@ -8,36 +8,6 @@ import WatchLaterButton from './WatchLaterButton'
 import FavoriteButton from './FavoriteButton'
 import placeholder from '../images/placeholder.jpg'
 
-const GENRES = {
-  28: 'Acción',
-  12: 'Aventura',
-  16: 'Animación',
-  35: 'Comedia',
-  80: 'Crimen',
-  99: 'Documental',
-  18: 'Drama',
-  10751: 'Familia',
-  14: 'Fantasía',
-  36: 'Historia',
-  27: 'Terror',
-  10402: 'Música',
-  9648: 'Misterio',
-  10749: 'Romance',
-  878: 'Ciencia ficción',
-  10770: 'Película de TV',
-  53: 'Suspense',
-  10752: 'Bélica',
-  37: 'Western',
-  10759: 'Acción y aventura',
-  10762: 'Infantil',
-  10763: 'Noticias',
-  10764: 'Reality',
-  10765: 'Ciencia ficción y fantasía',
-  10766: 'Telenovela',
-  10767: 'Talk show',
-  10768: 'Guerra y política',
-}
-
 const FEATURED_COUNT = 6
 const ROTATE_INTERVAL = 5000
 
@@ -47,6 +17,7 @@ const Main = ({ type = 'movie' }) => {
   const [trailerKey, setTrailerKey] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [genres, setGenres] = useState([])
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
@@ -71,6 +42,18 @@ const Main = ({ type = 'movie' }) => {
       })
     return () => { active = false }
   }, [fetchURL])
+
+  useEffect(() => {
+    let active = true
+    axios.get(`https://api.themoviedb.org/3/genre/${media}/list?api_key=${key}&language=es-ES`)
+      .then((res) => {
+        if (active) setGenres(res.data.genres || [])
+      })
+      .catch(() => {
+        if (active) setGenres([])
+      })
+    return () => { active = false }
+  }, [media, key])
 
   const movie = featured[index]
   const movieId = movie?.id
@@ -126,7 +109,10 @@ const Main = ({ type = 'movie' }) => {
 
   const title = movie.title || movie.name
   const year = (movie.release_date || movie.first_air_date || '').slice(0, 4)
-  const genreNames = (movie.genre_ids || []).map((gid) => GENRES[gid]).filter(Boolean).slice(0, 3)
+  const genreNames = (movie.genre_ids || [])
+    .map((gid) => genres.find((g) => g.id === gid)?.name)
+    .filter(Boolean)
+    .slice(0, 3)
   const detailLink = type === 'movie' ? `/details/${movie.id}` : `/details/tv/${movie.id}`
 
   return (
