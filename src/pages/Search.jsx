@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MdArrowBack, MdSearchOff, MdMovie, MdTv, MdPeople } from 'react-icons/md'
+import { MdSearchOff, MdMovie, MdTv, MdPeople } from 'react-icons/md'
 import Movie from '../components/Movie'
 import { useLanguage } from '../context/LanguageContext'
 import placeholder from '../images/placeholder.jpg'
@@ -14,7 +14,7 @@ const Search = () => {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(true)
   const key = process.env.REACT_APP_API_KEY
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
 
   useEffect(() => {
     if (!query) {
@@ -64,17 +64,17 @@ const Search = () => {
     <div className='min-h-screen text-white pt-24'>
       <div className='px-4 md:px-12'>
         <Link to='/' className='inline-flex items-center gap-2 text-gray-400 hover:text-white mb-4 transition'>
-          <MdArrowBack /> Volver
+          {t('btn.back')}
         </Link>
-        <h1 className='text-2xl md:text-4xl font-bold'>Resultados de "{query}"</h1>
+        <h1 className='text-2xl md:text-4xl font-bold'>{t('misc.resultsFor')} "{query}"</h1>
         {!loading && total > 0 && (
-          <p className='text-gray-400 mt-2 text-sm md:text-base'>{total} resultados</p>
+          <p className='text-gray-400 mt-2 text-sm md:text-base'>{total} {t('misc.results')}</p>
         )}
       </div>
 
       <div className='px-4 md:px-12 mt-6'>
         {!query ? (
-          <p className='text-gray-400'>Escribe algo en la barra de búsqueda</p>
+          <p className='text-gray-400'>{t('empty.writeToSearch')}</p>
         ) : loading ? (
           <div className='flex flex-wrap gap-4'>
             {Array.from({ length: 10 }).map((_, i) => (
@@ -84,13 +84,13 @@ const Search = () => {
         ) : total === 0 ? (
           <div className='flex flex-col items-center justify-center text-gray-400 py-20'>
             <MdSearchOff size={48} />
-            <p className='mt-4'>No se encontraron resultados para "{query}"</p>
+            <p className='mt-4'>{t('misc.noResultsFor')} "{query}"</p>
           </div>
         ) : (
           <>
             {movies.length > 0 && renderSection(
               <MdMovie className='text-red-600' />,
-              `Películas (${movies.length})`,
+              `${t('tab.movies')} (${movies.length})`,
               movies.map((item) => (
                 <Movie item={item} key={item.id} type='movie' />
               ))
@@ -98,7 +98,7 @@ const Search = () => {
 
             {series.length > 0 && renderSection(
               <MdTv className='text-red-600' />,
-              `Series (${series.length})`,
+              `${t('tab.series')} (${series.length})`,
               series.map((item) => (
                 <Movie item={item} key={item.id} type='tv' />
               ))
@@ -106,7 +106,7 @@ const Search = () => {
 
             {people.length > 0 && renderSection(
               <MdPeople className='text-red-600' />,
-              `Personas (${people.length})`,
+              `${t('misc.people')} (${people.length})`,
               people.map((person) => (
                 <Link to={`/person/${person.id}`} key={person.id} className='group'>
                   <div className='w-[140px] sm:w-[170px] md:w-[200px] cursor-pointer relative p-2'>

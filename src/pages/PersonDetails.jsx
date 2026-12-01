@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { MdArrowBack, MdCalendarToday, MdLocationOn } from 'react-icons/md'
+import { MdCalendarToday, MdLocationOn } from 'react-icons/md'
 import placeholder from '../images/placeholder.jpg'
 import RowCredits from '../components/RowCredits'
 import FavoriteButton from '../components/FavoriteButton'
@@ -25,7 +25,7 @@ const PersonDetails = () => {
   const [knownFor, setKnownFor] = useState([])
 
   const key = process.env.REACT_APP_API_KEY
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
 
   useEffect(() => {
     let active = true
@@ -90,8 +90,8 @@ const PersonDetails = () => {
   if (error || !person) {
     return (
       <div className='min-h-screen text-white flex flex-col items-center justify-center gap-4'>
-        <h1 className='text-2xl font-bold'>No se pudo cargar esta persona</h1>
-        <Link to='/' className='text-red-600 hover:underline'>Volver al inicio</Link>
+        <h1 className='text-2xl font-bold'>{t('misc.couldNotLoadPerson')}</h1>
+        <Link to='/' className='text-red-600 hover:underline'>{t('misc.backToHome')}</Link>
       </div>
     )
   }
@@ -108,7 +108,7 @@ const PersonDetails = () => {
     <div className='min-h-screen text-white pt-24'>
       <div className='px-4 md:px-12'>
         <Link to='/' className='inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition'>
-          <MdArrowBack /> Volver
+          {t('btn.back')}
         </Link>
 
         <div className='flex flex-col md:flex-row gap-6'>
@@ -135,7 +135,7 @@ const PersonDetails = () => {
               {person.birthday && (
                 <span className='flex items-center gap-1'>
                   <MdCalendarToday className='text-red-600' />
-                  {formatDate(person.birthday, language)} - {person.deathday ? formatDate(person.deathday, language) : 'Presente'}
+                  {formatDate(person.birthday, language)} - {person.deathday ? formatDate(person.deathday, language) : t('misc.present')}
                 </span>
               )}
               {person.place_of_birth && (
@@ -150,7 +150,7 @@ const PersonDetails = () => {
                 <p className='text-gray-200 text-justify leading-relaxed max-w-3xl'>{bioText}</p>
                 {isLongBio && (
                   <button onClick={() => setShowFullBio(!showFullBio)} className='text-red-500 hover:underline text-sm mt-2 cursor-pointer'>
-                    {showFullBio ? 'Leer menos' : 'Leer más'}
+                    {showFullBio ? t('btn.readLess') : t('btn.readMore')}
                   </button>
                 )}
               </div>
@@ -160,7 +160,7 @@ const PersonDetails = () => {
 
         {knownFor.length > 0 && (
           <div className='mt-8'>
-            <h2 className='text-white font-bold text-lg md:text-2xl mb-3'>Conocido por</h2>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-3'>{t('sec.knownFor')}</h2>
             <div className='flex flex-wrap gap-3'>
               {knownFor.map((item) => (
                 <Link key={`${item.media_type}-${item.id}`} to={item.media_type === 'tv' ? `/details/tv/${item.id}` : `/details/${item.id}`} className='group'>
@@ -183,9 +183,9 @@ const PersonDetails = () => {
       </div>
 
       <div className='mt-8'>
-        <ImageGallery title='Fotos' images={images} />
-        <RowCredits title='Participaciones en películas' fetchURL={requests.requestCredits} />
-        <RowCredits title='Participaciones en series' type='tv' fetchURL={requests.requestTvCredits} />
+        <ImageGallery title={t('sec.photos')} images={images} />
+        <RowCredits title={t('sec.movieCredits')} fetchURL={requests.requestCredits} />
+        <RowCredits title={t('sec.tvCredits')} type='tv' fetchURL={requests.requestTvCredits} />
       </div>
     </div>
   )

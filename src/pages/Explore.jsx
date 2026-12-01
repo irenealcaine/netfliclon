@@ -1,27 +1,27 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MdArrowBack, MdSearchOff } from 'react-icons/md'
+import { MdSearchOff } from 'react-icons/md'
 import Movie from '../components/Movie'
 import { useLanguage } from '../context/LanguageContext'
 
 const currentYear = new Date().getFullYear()
 const YEARS = Array.from({ length: currentYear - 1899 }, (_, i) => currentYear - i)
 
-const SORT_OPTIONS = [
-  { value: 'popularity.desc', label: 'Populares' },
-  { value: 'vote_average.desc', label: 'Mejor valoradas' },
-  { value: 'release_date.desc', label: 'Más recientes' },
-  { value: 'vote_count.desc', label: 'Más votadas' },
+const getSortOptions = (t) => [
+  { value: 'popularity.desc', label: t('filter.sortPopular') },
+  { value: 'vote_average.desc', label: t('filter.sortTopRated') },
+  { value: 'release_date.desc', label: t('filter.sortRecent') },
+  { value: 'vote_count.desc', label: t('filter.sortMostVoted') },
 ]
 
-const RATING_OPTIONS = [
-  { value: 0, label: 'Todas las notas' },
-  { value: 5, label: '5 o más' },
-  { value: 6, label: '6 o más' },
-  { value: 7, label: '7 o más' },
-  { value: 8, label: '8 o más' },
-  { value: 9, label: '9 o más' },
+const getRatingOptions = (t) => [
+  { value: 0, label: t('misc.allRatings') },
+  { value: 5, label: `5 ${t('misc.orMore')}` },
+  { value: 6, label: `6 ${t('misc.orMore')}` },
+  { value: 7, label: `7 ${t('misc.orMore')}` },
+  { value: 8, label: `8 ${t('misc.orMore')}` },
+  { value: 9, label: `9 ${t('misc.orMore')}` },
 ]
 
 const Explore = () => {
@@ -40,7 +40,9 @@ const Explore = () => {
 
   const key = process.env.REACT_APP_API_KEY
   const media = type === 'tv' ? 'tv' : 'movie'
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
+  const sortOptions = getSortOptions(t)
+  const ratingOptions = getRatingOptions(t)
 
   useEffect(() => {
     let active = true
@@ -113,55 +115,55 @@ const Explore = () => {
     <div className='min-h-screen text-white pt-24'>
       <div className='px-4 md:px-12'>
         <Link to='/' className='inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition'>
-          <MdArrowBack /> Volver
+          {t('btn.back')}
         </Link>
-        <h1 className='text-2xl md:text-4xl font-bold mb-6'>Explorar</h1>
+        <h1 className='text-2xl md:text-4xl font-bold mb-6'>{t('nav.explore')}</h1>
 
         <div className='flex gap-2 mb-4'>
           <button
             onClick={() => changeType('movie')}
             className={`px-4 py-2 rounded-full font-semibold transition cursor-pointer ${type === 'movie' ? 'bg-red-600 text-white' : 'bg-white/10 text-gray-300 hover:bg-white/20'}`}
           >
-            Películas
+            {t('tab.movies')}
           </button>
           <button
             onClick={() => changeType('tv')}
             className={`px-4 py-2 rounded-full font-semibold transition cursor-pointer ${type === 'tv' ? 'bg-red-600 text-white' : 'bg-white/10 text-gray-300 hover:bg-white/20'}`}
           >
-            Series
+            {t('tab.series')}
           </button>
         </div>
 
         <div className='flex flex-wrap gap-3'>
           <select value={genreId} onChange={(e) => setGenreId(e.target.value)} className={selectClass}>
-            <option value=''>Todos los géneros</option>
+            <option value=''>{t('filter.allGenres')}</option>
             {genres.map((g) => (
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
           </select>
 
           <select value={year} onChange={(e) => setYear(e.target.value)} className={selectClass}>
-            <option value=''>Todos los años</option>
+            <option value=''>{t('filter.allYears')}</option>
             {YEARS.map((y) => (
               <option key={y} value={y}>{y}</option>
             ))}
           </select>
 
           <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className={selectClass}>
-            {RATING_OPTIONS.map((r) => (
+            {ratingOptions.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
           </select>
 
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
-            {SORT_OPTIONS.map((s) => (
+            {sortOptions.map((s) => (
               <option key={s.value} value={s.value}>{s.label}</option>
             ))}
           </select>
         </div>
 
         {!loading && (
-          <p className='text-gray-400 text-sm mt-4'>{totalResults} resultados</p>
+          <p className='text-gray-400 text-sm mt-4'>{totalResults} {t('misc.results')}</p>
         )}
 
         <div className='mt-6'>
@@ -174,7 +176,7 @@ const Explore = () => {
           ) : results.length === 0 ? (
             <div className='flex flex-col items-center justify-center text-gray-400 py-20'>
               <MdSearchOff size={48} />
-              <p className='mt-4'>No se encontraron resultados con estos filtros</p>
+              <p className='mt-4'>{t('empty.noResultsFilters')}</p>
             </div>
           ) : (
             <>
@@ -191,7 +193,7 @@ const Explore = () => {
                     disabled={loadingMore}
                     className='bg-red-600 hover:bg-red-700 text-white px-8 py-2 rounded-full font-semibold transition cursor-pointer disabled:opacity-60'
                   >
-                    {loadingMore ? 'Cargando...' : 'Cargar más'}
+                    {loadingMore ? t('btn.loading') : t('btn.loadMore')}
                   </button>
                 </div>
               )}

@@ -1,11 +1,13 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MdArrowBack, MdSearchOff } from 'react-icons/md'
+import { MdSearchOff } from 'react-icons/md'
 import Movie from '../components/Movie'
+import { useLanguage } from '../context/LanguageContext'
 
 const Browse = () => {
   const [searchParams] = useSearchParams()
+  const { t } = useLanguage()
   const title = searchParams.get('title') || 'Resultados'
   const url = searchParams.get('url') || ''
   const [items, setItems] = useState([])
@@ -43,11 +45,11 @@ const Browse = () => {
     <div className='min-h-screen text-white pt-24'>
       <div className='px-4 md:px-12'>
         <Link to='/' className='inline-flex items-center gap-2 text-gray-400 hover:text-white mb-4 transition'>
-          <MdArrowBack /> Volver
+          {t('btn.back')}
         </Link>
         <h1 className='text-2xl md:text-4xl font-bold'>{title}</h1>
         {!loading && items.length > 0 && (
-          <p className='text-gray-400 mt-2 text-sm md:text-base'>{items.length} títulos</p>
+          <p className='text-gray-400 mt-2 text-sm md:text-base'>{items.length} {t('misc.titles')}</p>
         )}
       </div>
 
@@ -61,7 +63,7 @@ const Browse = () => {
         ) : items.length === 0 ? (
           <div className='flex flex-col items-center justify-center text-gray-400 py-20'>
             <MdSearchOff size={48} />
-            <p className='mt-4'>No se encontraron resultados</p>
+            <p className='mt-4'>{t('misc.noResults')}</p>
           </div>
         ) : (
           <div className='flex flex-wrap'>

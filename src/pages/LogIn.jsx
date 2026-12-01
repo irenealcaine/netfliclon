@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 
 
 const LogIn = () => {
@@ -11,6 +12,7 @@ const LogIn = () => {
 
   // eslint-disable-next-line no-unused-vars
   const { user, logIn } = UserAuth()
+  const { t } = useLanguage()
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -33,7 +35,7 @@ const LogIn = () => {
         <div className="fixed w-full px-4 py-24 z-50">
           <div className="max-w-[450px] h-[600px] mx-auto bg-black/75 text-white">
             <div className="max-w-[320px] mx-auto py-16">
-              <h1 className="text-3xl font-bold">Inicia sesión</h1>
+              <h1 className="text-3xl font-bold">{t('nav.login')}</h1>
               {error ? <p className='p-3 border-2 border-red-600 text-red-600 my-2 font-bold rounded'>{error}</p> : null}
               <form
                 onSubmit={handleSubmit}
@@ -48,18 +50,18 @@ const LogIn = () => {
                 <input
                   onChange={(e) => setPassword(e.target.value)}
                   type='password'
-                  placeholder='Contraseña'
+                  placeholder={t('auth.password')}
                   autoComplete='current-password'
                   className='p-3 my-2 bg-gray-700 rounded'
                 />
-                <button className='bg-red-600 py-3 my-6 px-6 rounded font-bold'>Inicia sesión</button>
+                <button className='bg-red-600 py-3 my-6 px-6 rounded font-bold'>{t('nav.login')}</button>
                 <div className="flex justify-between items-center text-sm text-gray-600">
-                  <p className=""><input type="checkbox" className="mr-2" />Recordar constraseña</p>
-                  <p className="">Ayuda</p>
+                  <p className=""><input type="checkbox" className="mr-2" />{t('auth.remember')}</p>
+                  <p className="">{t('auth.help')}</p>
                 </div>
-                <p className="py-8"><span className="text-gray-600">¿No tienes cuenta? </span>
+                <p className="py-8"><span className="text-gray-600">{t('auth.noAccount')} </span>
                   <Link to='/signup'>
-                    Regístrate
+                    {t('nav.signup')}
                   </Link>
                 </p>
               </form>

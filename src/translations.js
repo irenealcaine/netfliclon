@@ -40,6 +40,7 @@ const translations = {
     'btn.removeFavorite': 'Quitar de favoritos',
     'btn.seeAll': 'Ver todo',
     'btn.viewAllVideos': 'Ver todos los vídeos',
+    'btn.viewAllGallery': 'Ver galería completa',
     'btn.readMore': 'Leer más',
     'btn.readLess': 'Leer menos',
     'btn.loadMore': 'Cargar más',
@@ -80,6 +81,7 @@ const translations = {
     'misc.orMore': 'o más',
     'misc.people': 'Personas',
     'misc.noResultsFor': 'No se encontraron resultados para',
+    'misc.noResults': 'No se encontraron resultados',
     'misc.couldNotLoadTitle': 'No se pudo cargar este título',
     'misc.couldNotLoadPerson': 'No se pudo cargar esta persona',
     'misc.backToHome': 'Volver al inicio',
@@ -93,6 +95,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Inicia sesión para marcar como favorita',
     'alert.loginToWatchLater': 'Inicia sesión para añadir a ver más tarde',
+
+    'auth.password': 'Contraseña',
+    'auth.remember': 'Recordar contraseña',
+    'auth.help': 'Ayuda',
+    'auth.noAccount': '¿No tienes cuenta?',
+    'auth.haveAccount': '¿Ya tienes cuenta?',
   },
 
   'en-US': {
@@ -136,6 +144,7 @@ const translations = {
     'btn.removeFavorite': 'Remove from favorites',
     'btn.seeAll': 'See all',
     'btn.viewAllVideos': 'View all videos',
+    'btn.viewAllGallery': 'View full gallery',
     'btn.readMore': 'Read more',
     'btn.readLess': 'Read less',
     'btn.loadMore': 'Load more',
@@ -176,6 +185,7 @@ const translations = {
     'misc.orMore': 'or more',
     'misc.people': 'People',
     'misc.noResultsFor': 'No results found for',
+    'misc.noResults': 'No results found',
     'misc.couldNotLoadTitle': "Couldn't load this title",
     'misc.couldNotLoadPerson': "Couldn't load this person",
     'misc.backToHome': 'Back to home',
@@ -189,6 +199,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Log in to save as favorite',
     'alert.loginToWatchLater': 'Log in to add to watch later',
+
+    'auth.password': 'Password',
+    'auth.remember': 'Remember password',
+    'auth.help': 'Help',
+    'auth.noAccount': "Don't have an account?",
+    'auth.haveAccount': 'Already have an account?',
   },
 
   'fr-FR': {
@@ -232,6 +248,7 @@ const translations = {
     'btn.removeFavorite': 'Retirer des favoris',
     'btn.seeAll': 'Tout voir',
     'btn.viewAllVideos': 'Voir toutes les vidéos',
+    'btn.viewAllGallery': 'Voir la galerie complète',
     'btn.readMore': 'Lire plus',
     'btn.readLess': 'Lire moins',
     'btn.loadMore': 'Charger plus',
@@ -272,6 +289,7 @@ const translations = {
     'misc.orMore': 'ou plus',
     'misc.people': 'Personnes',
     'misc.noResultsFor': 'Aucun résultat pour',
+    'misc.noResults': 'Aucun résultat',
     'misc.couldNotLoadTitle': 'Impossible de charger ce titre',
     'misc.couldNotLoadPerson': 'Impossible de charger cette personne',
     'misc.backToHome': "Retour à l'accueil",
@@ -285,6 +303,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Connectez-vous pour mettre en favori',
     'alert.loginToWatchLater': 'Connectez-vous pour ajouter à voir plus tard',
+
+    'auth.password': 'Mot de passe',
+    'auth.remember': 'Se souvenir de moi',
+    'auth.help': 'Aide',
+    'auth.noAccount': 'Pas de compte ?',
+    'auth.haveAccount': 'Déjà un compte ?',
   },
 
   'de-DE': {
@@ -328,6 +352,7 @@ const translations = {
     'btn.removeFavorite': 'Aus Favoriten',
     'btn.seeAll': 'Alle ansehen',
     'btn.viewAllVideos': 'Alle Videos ansehen',
+    'btn.viewAllGallery': 'Ganze Galerie ansehen',
     'btn.readMore': 'Mehr lesen',
     'btn.readLess': 'Weniger lesen',
     'btn.loadMore': 'Mehr laden',
@@ -368,6 +393,7 @@ const translations = {
     'misc.orMore': 'oder mehr',
     'misc.people': 'Personen',
     'misc.noResultsFor': 'Keine Ergebnisse für',
+    'misc.noResults': 'Keine Ergebnisse',
     'misc.couldNotLoadTitle': 'Titel konnte nicht geladen werden',
     'misc.couldNotLoadPerson': 'Person konnte nicht geladen werden',
     'misc.backToHome': 'Zurück zur Startseite',
@@ -381,6 +407,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Anmelden, um als Favorit zu speichern',
     'alert.loginToWatchLater': 'Anmelden, um zu Später ansehen hinzuzufügen',
+
+    'auth.password': 'Passwort',
+    'auth.remember': 'Angemeldet bleiben',
+    'auth.help': 'Hilfe',
+    'auth.noAccount': 'Noch kein Konto?',
+    'auth.haveAccount': 'Schon ein Konto?',
   },
 
   'it-IT': {
@@ -424,6 +456,7 @@ const translations = {
     'btn.removeFavorite': 'Rimuovi dai preferiti',
     'btn.seeAll': 'Vedi tutto',
     'btn.viewAllVideos': 'Vedi tutti i video',
+    'btn.viewAllGallery': 'Vedi galleria completa',
     'btn.readMore': 'Leggi di più',
     'btn.readLess': 'Leggi meno',
     'btn.loadMore': 'Carica altro',
@@ -464,6 +497,7 @@ const translations = {
     'misc.orMore': 'o più',
     'misc.people': 'Persone',
     'misc.noResultsFor': 'Nessun risultato per',
+    'misc.noResults': 'Nessun risultato',
     'misc.couldNotLoadTitle': 'Impossibile caricare questo titolo',
     'misc.couldNotLoadPerson': 'Impossibile caricare questa persona',
     'misc.backToHome': 'Torna alla home',
@@ -477,6 +511,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Accedi per salvare come preferito',
     'alert.loginToWatchLater': 'Accedi per aggiungere a guarda più tardi',
+
+    'auth.password': 'Password',
+    'auth.remember': 'Ricordami',
+    'auth.help': 'Aiuto',
+    'auth.noAccount': 'Non hai un account?',
+    'auth.haveAccount': 'Hai già un account?',
   },
 
   'pt-BR': {
@@ -520,6 +560,7 @@ const translations = {
     'btn.removeFavorite': 'Remover dos favoritos',
     'btn.seeAll': 'Ver tudo',
     'btn.viewAllVideos': 'Ver todos os vídeos',
+    'btn.viewAllGallery': 'Ver galeria completa',
     'btn.readMore': 'Ler mais',
     'btn.readLess': 'Ler menos',
     'btn.loadMore': 'Carregar mais',
@@ -560,6 +601,7 @@ const translations = {
     'misc.orMore': 'ou mais',
     'misc.people': 'Pessoas',
     'misc.noResultsFor': 'Nenhum resultado para',
+    'misc.noResults': 'Nenhum resultado',
     'misc.couldNotLoadTitle': 'Não foi possível carregar este título',
     'misc.couldNotLoadPerson': 'Não foi possível carregar esta pessoa',
     'misc.backToHome': 'Voltar ao início',
@@ -573,6 +615,12 @@ const translations = {
 
     'alert.loginToFavorite': 'Entre para salvar como favorito',
     'alert.loginToWatchLater': 'Entre para adicionar a ver mais tarde',
+
+    'auth.password': 'Senha',
+    'auth.remember': 'Lembrar senha',
+    'auth.help': 'Ajuda',
+    'auth.noAccount': 'Não tem uma conta?',
+    'auth.haveAccount': 'Já tem uma conta?',
   },
 }
 

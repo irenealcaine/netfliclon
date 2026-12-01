@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import Lightbox from './Lightbox'
+import { useLanguage } from '../context/LanguageContext'
 
 const PREVIEW_COUNT = 6
 
-const ImageGallery = ({ title = 'Galería', images = [] }) => {
+const ImageGallery = ({ title = '', images = [] }) => {
+  const { t } = useLanguage()
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [startIndex, setStartIndex] = useState(0)
 
@@ -40,7 +42,7 @@ const ImageGallery = ({ title = 'Galería', images = [] }) => {
           onClick={() => openLightbox(PREVIEW_COUNT)}
           className='mt-4 text-sm text-gray-400 hover:text-white transition cursor-pointer'
         >
-          Ver galería completa ({images.length})
+          {t('btn.viewAllGallery')} ({images.length})
         </button>
       )}
 

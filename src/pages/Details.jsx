@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { MdArrowBack, MdCalendarToday, MdSchedule, MdStar, MdLanguage } from 'react-icons/md'
+import { MdCalendarToday, MdSchedule, MdStar, MdLanguage } from 'react-icons/md'
 import { FaPlay, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa'
 import { SiImdb } from 'react-icons/si'
 import RowActors from '../components/RowActors'
@@ -191,8 +191,8 @@ const Details = ({ type = 'movie' }) => {
   if (error || !data) {
     return (
       <div className='min-h-screen text-white flex flex-col items-center justify-center gap-4'>
-        <h1 className='text-2xl font-bold'>No se pudo cargar este título</h1>
-        <Link to='/' className='text-red-600 hover:underline'>Volver al inicio</Link>
+        <h1 className='text-2xl font-bold'>{t('misc.couldNotLoadTitle')}</h1>
+        <Link to='/' className='text-red-600 hover:underline'>{t('misc.backToHome')}</Link>
       </div>
     )
   }
@@ -236,8 +236,8 @@ const Details = ({ type = 'movie' }) => {
           onError={imageOnErrorHandler}
         />
         <div className='absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20' />
-        <Link to='/' className='absolute top-20 left-4 md:left-12 inline-flex items-center gap-2 text-gray-300 hover:text-white transition'>
-          <MdArrowBack /> Volver
+        <Link to='/' className='absolute top-20 left-4 md:left-12 text-gray-300 hover:text-white transition'>
+          {t('btn.back')}
         </Link>
       </div>
 
@@ -268,7 +268,7 @@ const Details = ({ type = 'movie' }) => {
               <div className='my-4 flex flex-wrap items-center gap-2'>
                 <Link to='/details/video'>
                   <button className='flex items-center gap-2 bg-white text-black font-bold px-6 py-2 rounded hover:bg-white/80 transition'>
-                    <FaPlay size={14} /> Reproducir
+                    <FaPlay size={14} /> {t('hero.play')}
                   </button>
                 </Link>
                 <WatchLaterButton item={data} type={type} />
@@ -303,7 +303,7 @@ const Details = ({ type = 'movie' }) => {
 
               {providers.length > 0 && (
                 <div className='mt-4'>
-                  <p className='text-sm text-gray-400 font-bold mb-2'>Dónde ver</p>
+                  <p className='text-sm text-gray-400 font-bold mb-2'>{t('sec.whereToWatch')}</p>
                   <div className='flex flex-wrap gap-2'>
                     {providers.map((provider) => (
                       <div key={provider.provider_id} className='flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5'>
@@ -323,7 +323,7 @@ const Details = ({ type = 'movie' }) => {
               )}
 
               {data.status && (
-                <p className='text-sm text-gray-400 mt-3'>Estado: {data.status}</p>
+                <p className='text-sm text-gray-400 mt-3'>{t('sec.status')}: {data.status}</p>
               )}
 
               {externalLinks.length > 0 && (
@@ -348,7 +348,7 @@ const Details = ({ type = 'movie' }) => {
 
         {collection && collection.parts?.length > 0 && (
           <div className='mt-8'>
-            <Slider title={`Parte de la saga: ${collection.name}`}>
+            <Slider title={`${t('sec.partOfSaga')}: ${collection.name}`}>
               {collection.parts.filter((part) => part.backdrop_path).map((part) => (
                 <div key={part.id} role='listitem' className='shrink-0'>
                   <Movie item={part} type='movie' />
@@ -360,7 +360,7 @@ const Details = ({ type = 'movie' }) => {
 
         {type === 'tv' && data.seasons?.filter((s) => s.season_number > 0).length > 0 && (
           <section className='px-4 md:px-12 mt-8 mb-6'>
-            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Temporadas</h2>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>{t('sec.seasons')}</h2>
 
             <div className='flex gap-2 overflow-x-auto scrollbar-hide mb-4'>
               {data.seasons.filter((s) => s.season_number > 0).map((season) => (
@@ -416,11 +416,11 @@ const Details = ({ type = 'movie' }) => {
         )}
 
         <div className='mt-8'>
-          <ImageGallery title='Galería' images={images} />
+          <ImageGallery title={t('sec.gallery')} images={images} />
 
           {videos.length > 0 && (
             <section className='px-4 md:px-12 mt-8 mb-6'>
-              <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Vídeos</h2>
+              <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>{t('sec.videos')}</h2>
               <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {visibleVideos.map((video) => (
                   <Link key={video.id} to={`/details/video?key=${video.key}`} className='group'>
@@ -448,19 +448,19 @@ const Details = ({ type = 'movie' }) => {
                   onClick={() => setShowAllVideos(true)}
                   className='mt-4 text-sm text-gray-400 hover:text-white transition cursor-pointer'
                 >
-                  Ver todos los vídeos ({videos.length})
+                  {t('btn.viewAllVideos')} ({videos.length})
                 </button>
               )}
             </section>
           )}
 
-          <RowActors title='Actores' fetchURL={requests.requestActors} />
-          <RowSimilars title={type === 'tv' ? 'Series similares' : 'Películas similares'} type={type} fetchURL={requests.requestSimilars} />
+          <RowActors title={t('sec.actors')} fetchURL={requests.requestActors} />
+          <RowSimilars title={type === 'tv' ? t('sec.similarSeries') : t('sec.similarMovies')} type={type} fetchURL={requests.requestSimilars} />
         </div>
 
         {reviews.length > 0 && (
           <section className='px-4 md:px-12 mt-8'>
-            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>Reseñas</h2>
+            <h2 className='text-white font-bold text-lg md:text-2xl mb-4'>{t('sec.reviews')}</h2>
 
             <div className='flex flex-wrap gap-3 mb-4'>
               <select
@@ -468,7 +468,7 @@ const Details = ({ type = 'movie' }) => {
                 onChange={(e) => setLangFilter(e.target.value)}
                 className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
               >
-                <option value=''>Todos los idiomas</option>
+                <option value=''>{t('misc.allLanguages')}</option>
                 {availableLangs.map((l) => (
                   <option key={l.code} value={l.code}>{l.name}</option>
                 ))}
@@ -479,17 +479,17 @@ const Details = ({ type = 'movie' }) => {
                 onChange={(e) => setRatingFilter(Number(e.target.value))}
                 className='bg-gray-800/80 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-red-600 cursor-pointer'
               >
-                <option value={0}>Todas las notas</option>
-                <option value={5}>5 o más</option>
-                <option value={6}>6 o más</option>
-                <option value={7}>7 o más</option>
-                <option value={8}>8 o más</option>
-                <option value={9}>9 o más</option>
+                <option value={0}>{t('misc.allRatings')}</option>
+                <option value={5}>5 {t('misc.orMore')}</option>
+                <option value={6}>6 {t('misc.orMore')}</option>
+                <option value={7}>7 {t('misc.orMore')}</option>
+                <option value={8}>8 {t('misc.orMore')}</option>
+                <option value={9}>9 {t('misc.orMore')}</option>
               </select>
             </div>
 
             {filteredReviews.length === 0 ? (
-              <p className='text-gray-400'>No hay reseñas que coincidan con los filtros</p>
+              <p className='text-gray-400'>{t('empty.noReviewsMatch')}</p>
             ) : (
               <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                 {filteredReviews.map((review) => {
@@ -530,7 +530,7 @@ const Details = ({ type = 'movie' }) => {
                       <p className='text-gray-200 text-sm md:text-base leading-relaxed'>{content}</p>
                       {isLong && (
                         <button onClick={() => setExpandedReview(isExpanded ? null : review.id)} className='text-red-500 hover:underline text-sm mt-2 cursor-pointer'>
-                          {isExpanded ? 'Leer menos' : 'Leer más'}
+                          {isExpanded ? t('btn.readLess') : t('btn.readMore')}
                         </button>
                       )}
                     </div>
